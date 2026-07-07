@@ -89,7 +89,9 @@
       "sold_out_button": "En rupture",
       "unavailable_button": "Indisponible",
       "choose_options": "Choisir les options",
+      "choose_options_with_title": "Choisir les options pour {{ title }}",
       "added_to_cart": "Produit ajouté au panier !",
+      "added_to_cart_with_title": "{{ product_title }} a été ajouté au panier.",
       "sold_out_badge": "En rupture",
       "on_sale_badge": "Promo",
       "discount_badge_html": "Economisez {{ savings }}",
@@ -382,6 +384,10 @@
       "one_result": "Il y a un résultat pour votre adresse :",
       "multiple_results": "Il y a plusieurs résultats pour votre adresse :",
       "error": "Impossible d'estimer les frais de livraison :"
+    },
+    "discount": {
+      "label": "Code de réduction",
+      "error": "Saisissez un code de réduction valide"
     }
   },
   "404": {

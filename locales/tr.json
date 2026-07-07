@@ -88,8 +88,10 @@
       "sold_out_button": "Tükendi",
       "unavailable_button": "Mevcut değil",
       "choose_options": "Seçenekleri belirleyin",
+      "choose_options_with_title": "{{ title }} için seçenekleri belirleyin",
       "view_details": "Ayrıntıları göster",
       "added_to_cart": "Sepetinize eklendi!",
+      "added_to_cart_with_title": "{{ product_title }} sepete eklendi.",
       "sold_out_badge": "Tükendi",
       "on_sale_badge": "İndirimde",
       "discount_badge_html": "{{ savings }} tasarruf edin",
@@ -382,6 +384,10 @@
       "one_result": "Adresiniz için bir gönderi seçeneği bulunuyor:",
       "multiple_results": "Adresiniz için birden çok gönderi seçeneği bulunuyor:",
       "error": "Gönderi seçenekleri getirilirken bir veya daha fazla hata oluştu:"
+    },
+    "discount": {
+      "label": "İndirim Kodu",
+      "error": "Geçerli bir indirim kodu girin"
     }
   },
   "404": {

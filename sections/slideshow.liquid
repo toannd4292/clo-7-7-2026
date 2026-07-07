@@ -1,20 +1,36 @@
 {%- comment -%}
-------------------------------------------------------------------------------------------------------------------------
-DEVELOPER NOTE: the slideshow is one of Prestige most complex sections due to the large number of settings it offers. We
-highly recommend you to not edit the code unless you have fully reviewed and understood all the code. A simple change
-may have important consequence on the section itself.
-------------------------------------------------------------------------------------------------------------------------
+  ------------------------------------------------------------------------------------------------------------------------
+  DEVELOPER NOTE: the slideshow is one of Prestige most complex sections due to the large number of settings it offers. We
+  highly recommend you to not edit the code unless you have fully reviewed and understood all the code. A simple change
+  may have important consequence on the section itself.
+  ------------------------------------------------------------------------------------------------------------------------
 {%- endcomment -%}
 
 {%- if section.blocks.size > 0 -%}
   {%- assign carousel_id = 'carousel-' | append: section.id -%}
 
-  <slideshow-carousel id="{{ carousel_id }}" class="slideshow" allow-swipe {% if section.settings.allow_transparent_header %}allow-transparent-header{% endif %} cell-selector=".slideshow__slide" {% if section.settings.autoplay %}autoplay="{{ section.settings.cycle_speed }}"{% endif %} {% if section.settings.autoplay and section.settings.autoplay_pause_on_video %}autoplay-pause-on-video{% endif %} role="region" style="{% render 'surface', background: section.settings.background %}">
+  <slideshow-carousel
+    id="{{ carousel_id }}"
+    class="slideshow"
+    allow-swipe
+    {% if section.settings.allow_transparent_header %}
+      allow-transparent-header
+    {% endif %}
+    cell-selector=".slideshow__slide"
+    {% if section.settings.autoplay %}
+      autoplay="{{ section.settings.cycle_speed }}"
+    {% endif %}
+    {% if section.settings.autoplay and section.settings.autoplay_pause_on_video %}
+      autoplay-pause-on-video
+    {% endif %}
+    role="region"
+    style="{% render 'surface', background: section.settings.background %}"
+  >
     {%- for block in section.blocks -%}
       {%- capture slide -%}
         <div class="content-over-media content-over-media--{{ section.settings.media_size }}" style="--content-over-media-content-max-width: {{ block.settings.content_max_width }}px; --content-over-media-gradient-overlay: {{ block.settings.gradient_overlay }}">
           {%- comment -%}---------------- MEDIA ----------------{%- endcomment -%}
-          {%- if block.type == 'image'  -%}
+          {%- if block.type == 'image' -%}
             {%- if block.settings.image != blank -%}
               {%- liquid
                 if forloop.first
@@ -26,51 +42,47 @@ may have important consequence on the section itself.
                 endif
               -%}
 
-              <picture>
-                {%- if block.settings.mobile_image != blank -%}
-                  <source
-                      media="(max-width: 699px)"
-                      srcset="{{ block.settings.mobile_image | image_url: width: 400 }} 400w, {{ block.settings.mobile_image | image_url: width: 600 }} 600w, {{ block.settings.mobile_image | image_url: width: 800 }} 800w, {{ block.settings.mobile_image | image_url: width: 1000 }} 1000w"
-                      width="{{ block.settings.mobile_image.width }}"
-                      height="{{ block.settings.mobile_image.height }}"
-                  >
-                {%- endif -%}
+              {%- capture image_content -%}
+                <picture>
+                  {%- if block.settings.mobile_image != blank -%}
+                    <source
+                        media="(max-width: 699px)"
+                        srcset="{{ block.settings.mobile_image | image_url: width: 800 }} 800w, {{ block.settings.mobile_image | image_url: width: 1000 }} 1000w, {{ block.settings.mobile_image | image_url: width: 1200 }} 1200w"
+                        width="{{ block.settings.mobile_image.width }}"
+                        height="{{ block.settings.mobile_image.height }}"
+                    >
+                  {%- endif -%}
 
-                {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: loading_strategy, fetchpriority: fetch_priority, sizes: '100vw', widths: '300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200' -}}
-              </picture>
+                  {%- liquid
+                    if block.settings.split_image != blank
+                      assign sizes = '(max-width: 699px) 100vw, 50vw'
+                    else
+                      assign sizes = '100vw'
+                    endif
+
+                    echo block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: loading_strategy, fetchpriority: fetch_priority, sizes: sizes, widths: '800,1200,1800,2400,2800,3200'
+                  -%}
+                </picture>
+              {%- endcapture -%}
+
+              {%- if block.settings.split_image == blank -%}
+                {{- image_content -}}
+              {%- else -%}
+                <figure>
+                  <div class="slideshow__image-split">
+                    {{- image_content -}}
+
+                    <div class="relative sm-max:hidden">
+                      {{ block.settings.split_image | image_url: width: block.settings.split_image.width | image_tag: loading: loading_strategy, fetchpriorty: fetch_priority, sizes: '50vw', widths: '800,1200,1800,2400,2800,3200', class: 'media-background' }}
+                    </div>
+                  </div>
+                </figure>
+              {%- endif -%}
+              
             {%- else -%}
               {%- capture placeholder_image -%}{% cycle 'placeholder': 'lifestyle-1', 'lifestyle-2' %}{%- endcapture -%}
               {{- placeholder_image | placeholder_svg_tag: 'placeholder' | replace: '<svg', '<svg preserveAspectRatio="xMinYMin slice"' -}}
             {%- endif -%}
-          {%- elsif block.type == 'form' -%}
- {%- if block.settings.image != blank -%}
-              {%- liquid
-                if forloop.first
-                  assign loading_strategy = nil
-                  assign fetch_priority = 'high'
-                else
-                  assign loading_strategy = 'lazy'
-                  assign fetch_priority = 'low'
-                endif
-              -%}
-
-              <picture>
-                {%- if block.settings.mobile_image != blank -%}
-                  <source
-                      media="(max-width: 699px)"
-                      srcset="{{ block.settings.mobile_image | image_url: width: 400 }} 400w, {{ block.settings.mobile_image | image_url: width: 600 }} 600w, {{ block.settings.mobile_image | image_url: width: 800 }} 800w, {{ block.settings.mobile_image | image_url: width: 1000 }} 1000w"
-                      width="{{ block.settings.mobile_image.width }}"
-                      height="{{ block.settings.mobile_image.height }}"
-                  >
-                {%- endif -%}
-
-                {{- block.settings.image | image_url: width: block.settings.image.width | image_tag: loading: loading_strategy, fetchpriority: fetch_priority, sizes: '100vw', widths: '300,400,500,600,700,800,900,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800,3000,3200' -}}
-              </picture>
-            {%- else -%}
-              {%- capture placeholder_image -%}{% cycle 'placeholder': 'lifestyle-1', 'lifestyle-2' %}{%- endcapture -%}
-              {{- placeholder_image | placeholder_svg_tag: 'placeholder' | replace: '<svg', '<svg preserveAspectRatio="xMinYMin slice"' -}}
-            {%- endif -%}
-            
           {%- else -%}
             {%- liquid
               if section.settings.autoplay
@@ -121,15 +133,13 @@ may have important consequence on the section itself.
           %}
 
           <div class="slideshow__slide-content {% if is_boxed %}slideshow__slide-content--boxed{% endif %} {% if has_border %}slideshow__slide-content--with-border{% endif %} {% if has_inside_offset %}slideshow__slide-content--with-border-offset{% endif %} {{ block.settings.mobile_text_position }} {{ block.settings.desktop_text_position }}" style="{% render 'surface', background: block.settings.background, background_opacity: block.settings.background_opacity, text_color: block.settings.text_color, border_color: block.settings.border_color %}">
-
             <div class="prose">
-       
               {%- if block.settings.subheading != blank -%}
                 <p class="h6">{{ block.settings.subheading }}</p>
               {%- endif -%}
 
               {%- if block.settings.title != blank -%}
-                <p class="h1">{{ block.settings.title }}</p>
+                <p class="{{ block.settings.heading_style }}">{{ block.settings.title }}</p>
               {%- endif -%}
 
               {%- if block.settings.button_1_text != blank or block.settings.button_2_text != blank -%}
@@ -233,18 +243,39 @@ data-expiry="{{ block.settings.expiry | strip }}"
       {%- endcapture -%}
 
       {%- if block.settings.button_1_link != blank and block.settings.button_1_text == blank and block.settings.button_2_text == blank -%}
-        <a href="{{ block.settings.button_1_link }}" class="slideshow__slide {% if forloop.first %}is-selected{% endif %}" media-type="{{ block.type }}" {% if forloop.first and section.settings.show_initial_transition %}reveal-on-scroll="true"{% endif %} role="group" {{ block.shopify_attributes }}>
+        <a
+          href="{{ block.settings.button_1_link }}"
+          class="slideshow__slide {% if forloop.first %}is-selected{% endif %}"
+          media-type="{{ block.type }}"
+          {% if forloop.first and section.settings.show_initial_transition %}
+            reveal-on-scroll="true"
+          {% endif %}
+          role="group"
+          {{ block.shopify_attributes }}
+        >
           {{- slide -}}
         </a>
       {%- else -%}
-        <div class="slideshow__slide {% if forloop.first %}is-selected{% endif %}" media-type="{{ block.type }}" {% if forloop.first and section.settings.show_initial_transition %}reveal-on-scroll="true"{% endif %} role="group" {{ block.shopify_attributes }}>
+        <div
+          class="slideshow__slide {% if forloop.first %}is-selected{% endif %}"
+          media-type="{{ block.type }}"
+          {% if forloop.first and section.settings.show_initial_transition %}
+            reveal-on-scroll="true"
+          {% endif %}
+          role="group"
+          {{ block.shopify_attributes }}
+        >
           {{- slide -}}
         </div>
       {%- endif -%}
     {%- endfor -%}
 
     {%- if section.blocks.size > 1 -%}
-      <carousel-navigation aria-controls="{{ carousel_id }}" class="page-dots {% if section.settings.autoplay %}page-dots--autoplay{% endif %}" style="{% render 'surface', text_color: section.settings.controls_color %}">
+      <carousel-navigation
+        aria-controls="{{ carousel_id }}"
+        class="page-dots {% if section.settings.autoplay %}page-dots--autoplay{% endif %}"
+        style="{% render 'surface', text_color: section.settings.controls_color %}"
+      >
         {%- for i in (1..section.blocks.size) -%}
           <button class="tap-area" aria-current="{% if forloop.first %}true{% else %}false{% endif %}">
             <span class="sr-only">{{ 'general.accessibility.go_to_item' | t: index: forloop.index }}</span>
@@ -409,7 +440,8 @@ data-expiry="{{ block.settings.expiry | strip }}"
       "type": "checkbox",
       "id": "autoplay_pause_on_video",
       "label": "t:sections.slideshow.autoplay_pause_on_video",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.autoplay }}"
     },
     {
       "type": "range",
@@ -419,7 +451,8 @@ data-expiry="{{ block.settings.expiry | strip }}"
       "step": 1,
       "unit": "sec",
       "label": "t:sections.slideshow.cycle_speed",
-      "default": 5
+      "default": 5,
+      "visible_if": "{{ section.settings.autoplay }}"
     },
     {
       "type": "header",
@@ -458,6 +491,12 @@ data-expiry="{{ block.settings.expiry | strip }}"
           "info": "t:sections.slideshow.blocks.image.mobile_image_size_recommendation"
         },
         {
+          "type": "image_picker",
+          "id": "split_image",
+          "label": "t:sections.slideshow.blocks.image.split_image",
+          "info": "t:sections.slideshow.blocks.image.split_image_info"
+        },
+        {
           "type": "header",
           "content": "t:sections.slideshow.blocks.image.content_category"
         },
@@ -472,6 +511,38 @@ data-expiry="{{ block.settings.expiry | strip }}"
           "id": "title",
           "label": "t:global.text.heading",
           "default": "Image slide"
+        },
+        {
+          "type": "select",
+          "id": "heading_style",
+          "label": "t:global.text.style",
+          "options": [
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            }
+          ],
+          "default": "h1"
         },
         {
           "type": "select",
@@ -700,46 +771,45 @@ data-expiry="{{ block.settings.expiry | strip }}"
           "default": "linear-gradient(180deg, rgba(54, 54, 54, 0.2) 0%, rgba(4, 4, 4, 0.65) 100%)",
           "info": "t:sections.slideshow.blocks.image.gradient_overlay_info"
         },
-{
-  "type": "range",
-  "id": "newsletter_width",
-  "label": "Newsletter width (px)",
-  "min": 100,
-  "max": 1000,
-  "step": 10,
-  "default": 500,
-  "unit": "px"
-},
-{
-  "type": "range",
-  "id": "newsletter_width_mobile",
-  "label": "Newsletter width (Mobile, px)",
-  "min": 100,
-  "max": 400,
-  "step": 10,
-  "default": 300,
-  "unit": "px"
-},
-
         {
-  "type": "checkbox",
-  "id": "show_form",
-  "label": "Show newsletter form",
-  "default": false
-},
-{
-  "type": "text",
-  "id": "form_heading",
-  "label": "Form heading",
-  "default": "Something special is coming"
-},
-{
-  "type": "text",
-  "id": "submit_button",
-  "label": "Button",
-  "default": "Notify me"
-},
- {
+          "type": "range",
+          "id": "newsletter_width",
+          "label": "Newsletter width (px)",
+          "min": 100,
+          "max": 1000,
+          "step": 10,
+          "default": 500,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "newsletter_width_mobile",
+          "label": "Newsletter width (Mobile, px)",
+          "min": 100,
+          "max": 400,
+          "step": 10,
+          "default": 300,
+          "unit": "px"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_form",
+          "label": "Show newsletter form",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "form_heading",
+          "label": "Form heading",
+          "default": "Something special is coming"
+        },
+        {
+          "type": "text",
+          "id": "submit_button",
+          "label": "Button",
+          "default": "Notify me"
+        },
+        {
           "type": "color",
           "id": "button_3_background",
           "label": "t:global.colors.background",
@@ -751,40 +821,38 @@ data-expiry="{{ block.settings.expiry | strip }}"
           "label": "t:global.colors.text",
           "default": "#000000"
         },
-{
-  "type": "checkbox",
-  "id": "show_countdown",
-  "label": "Show countdown",
-  "default": false
-},
-            {
-      "type": "text",
-      "id": "expiry",
-      "label": "Countdown expiration (YYYY-MM-DD HH:mm in CET)",
-      "default": "2025-09-25 00:00"
-    },
-    {
-  "type": "text",
-  "id": "countdown_heading",
-  "label": "Countdown heading",
-  "default": "Next drop"
-},
-
-    {
-      "type": "color", 
-      "id": "bg",
-      "label": "Background color",
-      "default": "#000000"
-    },
-    {
-      "type": "color",
-      "id": "text_colorr",
-      "label": "Text color",
-      "default": "#FFFFFF"
-    }
+        {
+          "type": "checkbox",
+          "id": "show_countdown",
+          "label": "Show countdown",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "expiry",
+          "label": "Countdown expiration (YYYY-MM-DD HH:mm in CET)",
+          "default": "2025-09-25 00:00"
+        },
+        {
+          "type": "text",
+          "id": "countdown_heading",
+          "label": "Countdown heading",
+          "default": "Next drop"
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Background color",
+          "default": "#000000"
+        },
+        {
+          "type": "color",
+          "id": "text_colorr",
+          "label": "Text color",
+          "default": "#FFFFFF"
+        }
       ]
     },
-
     {
       "type": "video",
       "name": "t:sections.slideshow.blocks.video.name",
@@ -820,6 +888,38 @@ data-expiry="{{ block.settings.expiry | strip }}"
           "id": "title",
           "label": "t:global.text.heading",
           "default": "Video slide"
+        },
+        {
+          "type": "select",
+          "id": "heading_style",
+          "label": "t:global.text.style",
+          "options": [
+            {
+              "value": "h1",
+              "label": "H1"
+            },
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            },
+            {
+              "value": "h4",
+              "label": "H4"
+            },
+            {
+              "value": "h5",
+              "label": "H5"
+            },
+            {
+              "value": "h6",
+              "label": "H6"
+            }
+          ],
+          "default": "h1"
         },
         {
           "type": "select",
@@ -1054,6 +1154,7 @@ data-expiry="{{ block.settings.expiry | strip }}"
   "presets": [
     {
       "name": "t:sections.slideshow.presets.slideshow.name",
+      "category": "t:global.categories.banners",
       "blocks": [
         {
           "type": "image",

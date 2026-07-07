@@ -1,1 +1,23 @@
-{"sections":{"main":{"type":"main-page","disabled":true,"settings":{"color_scheme":"","show_title":true,"page_width":"xs"}},"contact-form":{"type":"contact","settings":{"color_scheme":"","separate_section_with_border":true,"subheading":"Let's chat-We'd love to hear from you!","title":"Contact","content":"<p>Whether you have a question about sizing, styling - or just want to say hi - we’re here for you. Send us a message and we’ll get back to you as soon as we can (within 24h)<\/p><p>Prefer email? Reach out to us at <a><strong>hello@clo-la.com<\/strong><\/a> - or simply fill in the form below.<\/p><p>Company Number US: 20250034185 \/ SE: 5020992250<\/p>"}}},"order":["main","contact-form"]}
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "contact-form": {
+      "type": "contact",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "subheading": "Let's chat-We'd love to hear from you!",
+        "title": "Contact",
+        "content": "<p>Whether you have a question about sizing, styling - or just want to say hi - we’re here for you. Send us a message and we’ll get back to you as soon as we can (within 24h)</p><p>Prefer email? Reach out to us at <a><strong>hello@clo-la.com</strong></a> - or simply fill in the form below.</p><p>Company Number US: 20250034185 / SE: 5020992250</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "contact-form"
+  ]
+}
