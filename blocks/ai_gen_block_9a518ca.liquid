@@ -1,0 +1,313 @@
+{% doc %}
+  @prompt
+    Create a dynamic free shipping progress indicator bar shown as an announcement-style banner at the top of the page. The bar should show how much more the customer needs to spend to qualify for free shipping to the USA with a threshold of exactly 300 USD. IMPORTANT: The remaining amount must be calculated correctly as a number subtraction: remaining = (300 - cart_total_in_USD). The cart total must be converted from cents to dollars by dividing by 100 before subtracting. Display the remaining amount formatted as a proper currency value (e.g. "$45.00"). It should dynamically update as items are added/removed from the cart using JavaScript fetch to the cart API. Display a congratulations message when the threshold is reached. Only show when USD is the selected currency. Style it to match the store's existing theme aesthetic with a subtle progress bar below the text.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-shipping-bar-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    background-color: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+    padding: {{ block.settings.padding }}px 20px;
+    text-align: center;
+    font-size: {{ block.settings.font_size }}px;
+    letter-spacing: {{ block.settings.letter_spacing }}%;
+  }
+
+  .ai-shipping-bar-{{ ai_gen_id }}[hidden] {
+    display: none;
+  }
+
+  .ai-shipping-bar__content-{{ ai_gen_id }} {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ai-shipping-bar__message-{{ ai_gen_id }} {
+    margin: 0 0 {{ block.settings.message_spacing }}px 0;
+    font-weight: {{ block.settings.font_weight }};
+  }
+
+  .ai-shipping-bar__progress-container-{{ ai_gen_id }} {
+    width: 100%;
+    height: {{ block.settings.progress_height }}px;
+    background-color: {{ block.settings.progress_background }};
+    border-radius: {{ block.settings.progress_border_radius }}px;
+    overflow: hidden;
+    margin: 0 auto;
+    max-width: {{ block.settings.progress_max_width }}px;
+  }
+
+  .ai-shipping-bar__progress-fill-{{ ai_gen_id }} {
+    height: 100%;
+    background-color: {{ block.settings.progress_color }};
+    transition: width 0.3s ease;
+    width: 0%;
+  }
+
+  .ai-shipping-bar__amount-{{ ai_gen_id }} {
+    font-weight: 600;
+  }
+{% endstyle %}
+
+<free-shipping-bar-{{ ai_gen_id }}
+  class="ai-shipping-bar-{{ ai_gen_id }}"
+  data-threshold="{{ block.settings.threshold }}"
+  data-currency-code="{{ block.settings.currency_code }}"
+  {{ block.shopify_attributes }}
+  hidden
+>
+  <div class="ai-shipping-bar__content-{{ ai_gen_id }}">
+    <p class="ai-shipping-bar__message-{{ ai_gen_id }}">
+      <span class="ai-shipping-bar__message-text-{{ ai_gen_id }}"></span>
+    </p>
+    <div class="ai-shipping-bar__progress-container-{{ ai_gen_id }}">
+      <div class="ai-shipping-bar__progress-fill-{{ ai_gen_id }}"></div>
+    </div>
+  </div>
+</free-shipping-bar-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class FreeShippingBar{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.threshold = parseFloat(this.dataset.threshold);
+        this.currencyCode = this.dataset.currencyCode;
+        this.messageElement = this.querySelector('.ai-shipping-bar__message-text-{{ ai_gen_id }}');
+        this.progressFill = this.querySelector('.ai-shipping-bar__progress-fill-{{ ai_gen_id }}');
+      }
+
+      connectedCallback() {
+        this.updateBar();
+        document.addEventListener('cart:updated', () => this.updateBar());
+        document.addEventListener('cart:refresh', () => this.updateBar());
+      }
+
+      async updateBar() {
+        try {
+          const response = await fetch('/cart.js');
+          const cart = await response.json();
+          
+          const cartCurrency = cart.currency;
+          
+          if (cartCurrency !== this.currencyCode) {
+            this.setAttribute('hidden', '');
+            return;
+          }
+          
+          this.removeAttribute('hidden');
+          
+          const cartTotalDollars = cart.total_price / 100;
+          const remaining = this.threshold - cartTotalDollars;
+          const progressPercent = Math.min((cartTotalDollars / this.threshold) * 100, 100);
+          
+          this.progressFill.style.width = progressPercent + '%';
+          
+          if (remaining <= 0) {
+            this.messageElement.innerHTML = '{{ block.settings.success_message | escape }}';
+          } else {
+            const formattedRemaining = this.formatMoney(remaining * 100, cart.currency);
+            const message = '{{ block.settings.progress_message | escape }}';
+            this.messageElement.innerHTML = message.replace('[amount]', '<span class="ai-shipping-bar__amount-{{ ai_gen_id }}">' + formattedRemaining + '</span>');
+          }
+        } catch (error) {
+          console.error('Error updating shipping bar:', error);
+        }
+      }
+
+      formatMoney(cents, currency) {
+        const dollars = (cents / 100).toFixed(2);
+        const symbol = this.getCurrencySymbol(currency);
+        return symbol + dollars;
+      }
+
+      getCurrencySymbol(currency) {
+        const symbols = {
+          'USD': '$',
+          'EUR': '€',
+          'GBP': '£',
+          'SEK': 'kr',
+          'NOK': 'kr',
+          'DKK': 'kr'
+        };
+        return symbols[currency] || currency + ' ';
+      }
+    }
+
+    customElements.define('free-shipping-bar-{{ ai_gen_id }}', FreeShippingBar{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Free shipping bar",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Shipping threshold"
+    },
+    {
+      "type": "text",
+      "id": "threshold",
+      "label": "Free shipping threshold",
+      "default": "300",
+      "info": "Amount in dollars (e.g., 300 for $300.00)"
+    },
+    {
+      "type": "text",
+      "id": "currency_code",
+      "label": "Currency code",
+      "default": "USD",
+      "info": "Only show bar when this currency is active (e.g., USD, EUR, SEK)"
+    },
+    {
+      "type": "header",
+      "content": "Messages"
+    },
+    {
+      "type": "text",
+      "id": "progress_message",
+      "label": "Progress message",
+      "default": "Spend [amount] more for free shipping to the USA!",
+      "info": "Use [amount] as placeholder for remaining amount"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "🎉 Congratulations! You qualify for free shipping to the USA!"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding",
+      "label": "Padding",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font size",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "letter_spacing",
+      "label": "Letter spacing",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "%",
+      "default": 18
+    },
+    {
+      "type": "select",
+      "id": "font_weight",
+      "label": "Font weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        }
+      ],
+      "default": "400"
+    },
+    {
+      "type": "range",
+      "id": "message_spacing",
+      "label": "Message spacing",
+      "min": 4,
+      "max": 16,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Progress bar"
+    },
+    {
+      "type": "color",
+      "id": "progress_background",
+      "label": "Background",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "progress_color",
+      "label": "Fill color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "progress_height",
+      "label": "Height",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "progress_border_radius",
+      "label": "Border radius",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "progress_max_width",
+      "label": "Max width",
+      "min": 200,
+      "max": 800,
+      "step": 50,
+      "unit": "px",
+      "default": 400
+    }
+  ],
+  "presets": [
+    {
+      "name": "Free shipping bar"
+    }
+  ]
+}
+{% endschema %}

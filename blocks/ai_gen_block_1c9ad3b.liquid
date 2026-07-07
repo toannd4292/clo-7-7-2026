@@ -1,0 +1,364 @@
+{% doc %}
+  @prompt
+    Create a dynamic free shipping progress indicator bar as a new theme section designed to be placed directly below the announcement bar in the header, so it appears on all pages including product pages. The section should be sticky and follow the customer as they browse.
+    
+    The indicator must support multiple currencies and thresholds configured via theme editor settings. Include settings for these 6 currency/threshold pairs:
+    - SEK: 1500
+    - USD: 300
+    - CAD: 299
+    - DKK: 2000
+    - NOK: 2000
+    - EUR: 200
+    
+    Each currency should have two editable settings in the theme editor: the currency code (e.g. "SEK") and the threshold amount (e.g. 1500).
+    
+    Logic requirements:
+    - Detect the store's active currency from Shopify's cart API response (cart.currency)
+    - Match the active currency to the correct threshold from settings
+    - Calculate remaining = threshold - (cart.total_price / 100) using proper number arithmetic (not string concatenation)
+    - If no matching currency is found, hide the bar entirely
+    - Dynamically update via JavaScript fetch to /cart.js whenever the cart changes
+    - Show a success message when threshold is reached (e.g. "🎉 You have free shipping!")
+    - Show progress bar that fills up as customer approaches the threshold
+    - Format currency amounts correctly per currency (e.g. "1 500 kr" for SEK/NOK/DKK, "€200" for EUR, "$300" for USD/CAD)
+    
+    Design: Clean, minimal announcement-bar style. Thin progress bar below the text. Should blend with the existing theme aesthetic.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-free-shipping-bar-{{ ai_gen_id }} {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    background-color: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.font_size }}px;
+    font-family: {{ settings.text_font.family }}, {{ settings.text_font.fallback_families }};
+    font-weight: {{ settings.text_font.weight }};
+    font-style: {{ settings.text_font.style }};
+    display: none;
+  }
+
+  .ai-free-shipping-bar-{{ ai_gen_id }}.ai-free-shipping-bar--visible-{{ ai_gen_id }} {
+    display: block;
+  }
+
+  .ai-free-shipping-bar__content-{{ ai_gen_id }} {
+    padding: {{ block.settings.vertical_padding }}px 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .ai-free-shipping-bar__message-{{ ai_gen_id }} {
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .ai-free-shipping-bar__progress-container-{{ ai_gen_id }} {
+    width: 100%;
+    height: {{ block.settings.progress_bar_height }}px;
+    background-color: {{ block.settings.progress_bg_color }};
+    overflow: hidden;
+  }
+
+  .ai-free-shipping-bar__progress-fill-{{ ai_gen_id }} {
+    height: 100%;
+    background-color: {{ block.settings.progress_fill_color }};
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-free-shipping-bar-{{ ai_gen_id }} {
+      font-size: {{ block.settings.font_size | times: 0.9 }}px;
+    }
+  }
+{% endstyle %}
+
+<free-shipping-bar-{{ ai_gen_id }}
+  class="ai-free-shipping-bar-{{ ai_gen_id }}"
+  data-thresholds='[
+    {"currency": "{{ block.settings.currency_1 }}", "threshold": {{ block.settings.threshold_1 }}},
+    {"currency": "{{ block.settings.currency_2 }}", "threshold": {{ block.settings.threshold_2 }}},
+    {"currency": "{{ block.settings.currency_3 }}", "threshold": {{ block.settings.threshold_3 }}},
+    {"currency": "{{ block.settings.currency_4 }}", "threshold": {{ block.settings.threshold_4 }}},
+    {"currency": "{{ block.settings.currency_5 }}", "threshold": {{ block.settings.threshold_5 }}},
+    {"currency": "{{ block.settings.currency_6 }}", "threshold": {{ block.settings.threshold_6 }}}
+  ]'
+  data-success-message="{{ block.settings.success_message }}"
+  data-progress-message="{{ block.settings.progress_message }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-free-shipping-bar__content-{{ ai_gen_id }}">
+    <p class="ai-free-shipping-bar__message-{{ ai_gen_id }}"></p>
+  </div>
+  <div class="ai-free-shipping-bar__progress-container-{{ ai_gen_id }}">
+    <div class="ai-free-shipping-bar__progress-fill-{{ ai_gen_id }}"></div>
+  </div>
+</free-shipping-bar-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class FreeShippingBar{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.thresholds = JSON.parse(this.dataset.thresholds);
+        this.successMessage = this.dataset.successMessage;
+        this.progressMessage = this.dataset.progressMessage;
+        this.messageEl = this.querySelector('.ai-free-shipping-bar__message-{{ ai_gen_id }}');
+        this.progressFillEl = this.querySelector('.ai-free-shipping-bar__progress-fill-{{ ai_gen_id }}');
+      }
+
+      connectedCallback() {
+        this.updateBar();
+        document.addEventListener('cart:change', () => this.updateBar());
+        document.addEventListener('cart:refresh', () => this.updateBar());
+      }
+
+      async updateBar() {
+        try {
+          const response = await fetch('/cart.js');
+          const cart = await response.json();
+          
+          const activeCurrency = cart.currency;
+          const cartTotal = cart.total_price / 100;
+          
+          const thresholdConfig = this.thresholds.find(
+            config => config.currency === activeCurrency
+          );
+          
+          if (!thresholdConfig || !thresholdConfig.threshold) {
+            this.classList.remove('ai-free-shipping-bar--visible-{{ ai_gen_id }}');
+            return;
+          }
+          
+          const threshold = parseFloat(thresholdConfig.threshold);
+          const remaining = threshold - cartTotal;
+          const progressPercent = Math.min((cartTotal / threshold) * 100, 100);
+          
+          this.classList.add('ai-free-shipping-bar--visible-{{ ai_gen_id }}');
+          
+          if (remaining <= 0) {
+            this.messageEl.textContent = this.successMessage;
+            this.progressFillEl.style.width = '100%';
+          } else {
+            const formattedRemaining = this.formatCurrency(remaining, activeCurrency);
+            this.messageEl.textContent = this.progressMessage.replace('[amount]', formattedRemaining);
+            this.progressFillEl.style.width = progressPercent + '%';
+          }
+        } catch (error) {
+          console.error('Error updating free shipping bar:', error);
+        }
+      }
+
+      formatCurrency(amount, currency) {
+        const roundedAmount = Math.ceil(amount);
+        
+        if (currency === 'SEK' || currency === 'NOK' || currency === 'DKK') {
+          const formatted = roundedAmount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+          return formatted + ' kr';
+        } else if (currency === 'EUR') {
+          return '€' + roundedAmount;
+        } else if (currency === 'USD' || currency === 'CAD') {
+          return '$' + roundedAmount;
+        } else {
+          return roundedAmount + ' ' + currency;
+        }
+      }
+    }
+
+    customElements.define('free-shipping-bar-{{ ai_gen_id }}', FreeShippingBar{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Free shipping bar",
+  "tag": null,
+  "class": "shopify-section--free-shipping-bar",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Messages"
+    },
+    {
+      "type": "text",
+      "id": "progress_message",
+      "label": "Progress message",
+      "default": "Spend [amount] more for free shipping",
+      "info": "Use [amount] as placeholder for remaining amount"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "🎉 You have free shipping!"
+    },
+    {
+      "type": "header",
+      "content": "Currency 1"
+    },
+    {
+      "type": "text",
+      "id": "currency_1",
+      "label": "Currency code",
+      "default": "SEK"
+    },
+    {
+      "type": "text",
+      "id": "threshold_1",
+      "label": "Threshold amount",
+      "default": "1500"
+    },
+    {
+      "type": "header",
+      "content": "Currency 2"
+    },
+    {
+      "type": "text",
+      "id": "currency_2",
+      "label": "Currency code",
+      "default": "USD"
+    },
+    {
+      "type": "text",
+      "id": "threshold_2",
+      "label": "Threshold amount",
+      "default": "300"
+    },
+    {
+      "type": "header",
+      "content": "Currency 3"
+    },
+    {
+      "type": "text",
+      "id": "currency_3",
+      "label": "Currency code",
+      "default": "CAD"
+    },
+    {
+      "type": "text",
+      "id": "threshold_3",
+      "label": "Threshold amount",
+      "default": "299"
+    },
+    {
+      "type": "header",
+      "content": "Currency 4"
+    },
+    {
+      "type": "text",
+      "id": "currency_4",
+      "label": "Currency code",
+      "default": "DKK"
+    },
+    {
+      "type": "text",
+      "id": "threshold_4",
+      "label": "Threshold amount",
+      "default": "2000"
+    },
+    {
+      "type": "header",
+      "content": "Currency 5"
+    },
+    {
+      "type": "text",
+      "id": "currency_5",
+      "label": "Currency code",
+      "default": "NOK"
+    },
+    {
+      "type": "text",
+      "id": "threshold_5",
+      "label": "Threshold amount",
+      "default": "2000"
+    },
+    {
+      "type": "header",
+      "content": "Currency 6"
+    },
+    {
+      "type": "text",
+      "id": "currency_6",
+      "label": "Currency code",
+      "default": "EUR"
+    },
+    {
+      "type": "text",
+      "id": "threshold_6",
+      "label": "Threshold amount",
+      "default": "200"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Font size",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "vertical_padding",
+      "label": "Vertical padding",
+      "min": 8,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Progress bar"
+    },
+    {
+      "type": "range",
+      "id": "progress_bar_height",
+      "label": "Height",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 3
+    },
+    {
+      "type": "color",
+      "id": "progress_bg_color",
+      "label": "Background",
+      "default": "#333333"
+    },
+    {
+      "type": "color",
+      "id": "progress_fill_color",
+      "label": "Fill",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Free shipping bar"
+    }
+  ]
+}
+{% endschema %}

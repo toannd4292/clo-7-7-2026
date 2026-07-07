@@ -1,0 +1,328 @@
+{% doc %}
+  @prompt
+    Create a dynamic free shipping progress indicator bar for the cart page and cart drawer. The bar should show how much more the customer needs to spend to qualify for free shipping to the USA (threshold: 300 USD). It should dynamically update as items are added/removed from the cart, display a congratulations message when the threshold is reached, and be styled to match the store's existing theme aesthetic. The indicator should only be visible for customers in the USA or when USD is the selected currency.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-shipping-progress-{{ ai_gen_id }} {
+    width: 100%;
+    padding: 16px 20px;
+    background-color: {{ block.settings.background_color }};
+    border-radius: {{ block.settings.border_radius }}px;
+    display: block;
+  }
+
+  .ai-shipping-progress__wrapper-{{ ai_gen_id }} {
+    max-width: {{ block.settings.max_width }}px;
+    margin: 0 auto;
+  }
+
+  .ai-shipping-progress__message-{{ ai_gen_id }} {
+    font-family: {{ block.settings.text_font.family }}, {{ block.settings.text_font.fallback_families }};
+    font-weight: {{ block.settings.text_font.weight }};
+    font-size: {{ block.settings.text_size }}px;
+    color: {{ block.settings.text_color }};
+    text-align: center;
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .ai-shipping-progress__amount-{{ ai_gen_id }} {
+    font-weight: 600;
+    color: {{ block.settings.highlight_color }};
+  }
+
+  .ai-shipping-progress__bar-container-{{ ai_gen_id }} {
+    width: 100%;
+    height: {{ block.settings.bar_height }}px;
+    background-color: {{ block.settings.bar_background_color }};
+    border-radius: {{ block.settings.bar_border_radius }}px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ai-shipping-progress__bar-fill-{{ ai_gen_id }} {
+    height: 100%;
+    background-color: {{ block.settings.bar_fill_color }};
+    transition: width 0.4s ease;
+    border-radius: {{ block.settings.bar_border_radius }}px;
+    position: relative;
+  }
+
+  .ai-shipping-progress__congratulations-{{ ai_gen_id }} {
+    font-family: {{ block.settings.text_font.family }}, {{ block.settings.text_font.fallback_families }};
+    font-weight: 600;
+    font-size: {{ block.settings.text_size }}px;
+    color: {{ block.settings.success_color }};
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+
+  .ai-shipping-progress__icon-{{ ai_gen_id }} {
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  .ai-shipping-progress--hidden-{{ ai_gen_id }} {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-shipping-progress__message-{{ ai_gen_id }},
+    .ai-shipping-progress__congratulations-{{ ai_gen_id }} {
+      font-size: {{ block.settings.text_size | times: 0.9 }}px;
+    }
+  }
+{% endstyle %}
+
+<free-shipping-progress-{{ ai_gen_id }}
+  class="ai-shipping-progress-{{ ai_gen_id }}"
+  data-threshold="{{ block.settings.threshold }}"
+  data-currency="{{ block.settings.currency }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-shipping-progress__wrapper-{{ ai_gen_id }}">
+    <div class="ai-shipping-progress__content-{{ ai_gen_id }}">
+      <div class="ai-shipping-progress__message-{{ ai_gen_id }}" data-progress-message>
+        {% if block.settings.initial_message != blank %}
+          {{ block.settings.initial_message }}
+        {% else %}
+          Spend <span class="ai-shipping-progress__amount-{{ ai_gen_id }}" data-remaining-amount>{{ block.settings.threshold | money }}</span> more for free shipping to the USA!
+        {% endif %}
+      </div>
+      
+      <div class="ai-shipping-progress__bar-container-{{ ai_gen_id }}">
+        <div class="ai-shipping-progress__bar-fill-{{ ai_gen_id }}" data-progress-bar style="width: 0%;"></div>
+      </div>
+      
+      <div class="ai-shipping-progress__congratulations-{{ ai_gen_id }} ai-shipping-progress--hidden-{{ ai_gen_id }}" data-success-message>
+        <span class="ai-shipping-progress__icon-{{ ai_gen_id }}">✓</span>
+        {% if block.settings.success_message != blank %}
+          {{ block.settings.success_message }}
+        {% else %}
+          Congratulations! You qualify for free shipping to the USA!
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</free-shipping-progress-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class FreeShippingProgress{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.threshold = parseFloat(this.dataset.threshold) * 100;
+        this.targetCurrency = this.dataset.currency;
+        this.progressBar = this.querySelector('[data-progress-bar]');
+        this.progressMessage = this.querySelector('[data-progress-message]');
+        this.successMessage = this.querySelector('[data-success-message]');
+        this.remainingAmountEl = this.querySelector('[data-remaining-amount]');
+      }
+
+      connectedCallback() {
+        this.updateProgress();
+        
+        document.addEventListener('cart:change', () => this.updateProgress());
+        document.addEventListener('cart:refresh', () => this.updateProgress());
+      }
+
+      async updateProgress() {
+        try {
+          const response = await fetch('/cart.js');
+          const cart = await response.json();
+          
+          const currentCurrency = cart.currency || window.Shopify.currency.active;
+          
+          if (this.targetCurrency && currentCurrency !== this.targetCurrency) {
+            this.style.display = 'none';
+            return;
+          }
+          
+          this.style.display = 'block';
+          
+          const cartTotal = cart.total_price;
+          const remaining = this.threshold - cartTotal;
+          const percentage = Math.min((cartTotal / this.threshold) * 100, 100);
+          
+          this.progressBar.style.width = percentage + '%';
+          
+          if (remaining <= 0) {
+            this.progressMessage.parentElement.classList.add('ai-shipping-progress--hidden-{{ ai_gen_id }}');
+            this.successMessage.classList.remove('ai-shipping-progress--hidden-{{ ai_gen_id }}');
+          } else {
+            this.progressMessage.parentElement.classList.remove('ai-shipping-progress--hidden-{{ ai_gen_id }}');
+            this.successMessage.classList.add('ai-shipping-progress--hidden-{{ ai_gen_id }}');
+            
+            if (this.remainingAmountEl) {
+              const formattedAmount = this.formatMoney(remaining);
+              this.remainingAmountEl.textContent = formattedAmount;
+            }
+          }
+        } catch (error) {
+          console.error('Error updating shipping progress:', error);
+        }
+      }
+
+      formatMoney(cents) {
+        const amount = (cents / 100).toFixed(2);
+        const moneyFormat = window.Shopify?.currency?.format || '${{amount}}';
+        return moneyFormat.replace('{{amount}}', amount).replace('{{amount_no_decimals}}', Math.floor(cents / 100));
+      }
+    }
+
+    customElements.define('free-shipping-progress-{{ ai_gen_id }}', FreeShippingProgress{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Free shipping progress",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Shipping settings"
+    },
+    {
+      "type": "range",
+      "id": "threshold",
+      "label": "Free shipping threshold",
+      "min": 50,
+      "max": 1000,
+      "step": 10,
+      "unit": "USD",
+      "default": 300
+    },
+    {
+      "type": "text",
+      "id": "currency",
+      "label": "Target currency",
+      "default": "USD",
+      "info": "Only show for this currency (e.g., USD). Leave blank to show for all currencies."
+    },
+    {
+      "type": "header",
+      "content": "Messages"
+    },
+    {
+      "type": "text",
+      "id": "initial_message",
+      "label": "Progress message",
+      "info": "Use {amount} for remaining amount. Leave blank for default message."
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "info": "Leave blank for default message."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum width",
+      "min": 300,
+      "max": 1000,
+      "step": 50,
+      "unit": "px",
+      "default": 600
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#303030"
+    },
+    {
+      "type": "color",
+      "id": "highlight_color",
+      "label": "Highlight",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "success_color",
+      "label": "Success",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text size",
+      "min": 11,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "font_picker",
+      "id": "text_font",
+      "label": "Font",
+      "default": "poppins_n4"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Container border radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Progress bar"
+    },
+    {
+      "type": "range",
+      "id": "bar_height",
+      "label": "Bar height",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "bar_background_color",
+      "label": "Bar background",
+      "default": "#e0e0e0"
+    },
+    {
+      "type": "color",
+      "id": "bar_fill_color",
+      "label": "Bar fill",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "bar_border_radius",
+      "label": "Bar border radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Free shipping progress"
+    }
+  ]
+}
+{% endschema %}

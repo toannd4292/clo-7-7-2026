@@ -1,0 +1,448 @@
+{% doc %}
+  @prompt
+    Update the existing free shipping progress bar block in the cart drawer to support multiple currencies based on Shopify Markets. The bar should show have a thresholds free Standard. The threshold must be configurable per currency in the theme block settings, with separate input fields for each of these currencies: SEK, NOK (1:1 with SEK so same thresholds), EUR, USD, GBP, DKK, CAD, AED, AUD. The block should detect the current cart currency using Liquid (cart.currency) and apply the correct threshold values automatically. Display the remaining amount in the correct currency with proper formatting (e.g. "499 kr", "49 EUR", "49 USD"). The progress bar should fill dynamically based on cart.total_price vs the active currency threshold. Style: minimal, premium, high-end fashion aesthetic.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% liquid
+  assign current_currency = cart.currency.iso_code
+  assign threshold = 0
+  
+  case current_currency
+    when 'SEK'
+      assign threshold = block.settings.threshold_sek
+    when 'NOK'
+      assign threshold = block.settings.threshold_nok
+    when 'EUR'
+      assign threshold = block.settings.threshold_eur
+    when 'USD'
+      assign threshold = block.settings.threshold_usd
+    when 'GBP'
+      assign threshold = block.settings.threshold_gbp
+    when 'DKK'
+      assign threshold = block.settings.threshold_dkk
+    when 'CAD'
+      assign threshold = block.settings.threshold_cad
+    when 'AED'
+      assign threshold = block.settings.threshold_aed
+    when 'AUD'
+      assign threshold = block.settings.threshold_aud
+  endcase
+  
+  assign threshold_cents = threshold | times: 100
+  assign cart_total = cart.total_price
+  assign remaining = threshold_cents | minus: cart_total
+  assign progress_percent = cart_total | times: 100.0 | divided_by: threshold_cents
+  
+  if progress_percent > 100
+    assign progress_percent = 100
+  endif
+  
+  assign is_qualified = false
+  if cart_total >= threshold_cents
+    assign is_qualified = true
+  endif
+%}
+
+{% style %}
+  .ai-shipping-bar-{{ ai_gen_id }} {
+    display: block;
+    width: 100%;
+    padding: {{ block.settings.vertical_padding }}px 0;
+  }
+
+  .ai-shipping-bar__container-{{ ai_gen_id }} {
+    width: 100%;
+  }
+
+  .ai-shipping-bar__message-{{ ai_gen_id }} {
+    font-family: {{ block.settings.text_font.family }}, {{ block.settings.text_font.fallback_families }};
+    font-weight: {{ block.settings.text_font.weight }};
+    font-size: {{ block.settings.text_size }}px;
+    letter-spacing: {{ block.settings.letter_spacing }}px;
+    text-align: center;
+    margin-bottom: {{ block.settings.message_spacing }}px;
+    color: {{ block.settings.text_color }};
+    text-transform: {{ block.settings.text_transform }};
+  }
+
+  .ai-shipping-bar__message-{{ ai_gen_id }} .ai-shipping-bar__amount {
+    font-weight: {{ block.settings.amount_font_weight }};
+  }
+
+  .ai-shipping-bar__track-{{ ai_gen_id }} {
+    width: 100%;
+    height: {{ block.settings.bar_height }}px;
+    background-color: {{ block.settings.track_color }};
+    border-radius: {{ block.settings.bar_border_radius }}px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .ai-shipping-bar__fill-{{ ai_gen_id }} {
+    height: 100%;
+    background-color: {{ block.settings.fill_color }};
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width: {{ progress_percent }}%;
+    border-radius: {{ block.settings.bar_border_radius }}px;
+  }
+
+  .ai-shipping-bar__fill-{{ ai_gen_id }}.qualified {
+    background-color: {{ block.settings.qualified_color }};
+  }
+{% endstyle %}
+
+<free-shipping-bar-{{ ai_gen_id }}
+  class="ai-shipping-bar-{{ ai_gen_id }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-shipping-bar__container-{{ ai_gen_id }}">
+    <div class="ai-shipping-bar__message-{{ ai_gen_id }}">
+      {% if is_qualified %}
+        {{ block.settings.qualified_message }}
+      {% else %}
+        {% liquid
+          assign remaining_formatted = remaining | money_without_trailing_zeros
+          assign message_with_amount = block.settings.progress_message | replace: '[amount]', remaining_formatted
+          echo message_with_amount
+        %}
+      {% endif %}
+    </div>
+    
+    <div class="ai-shipping-bar__track-{{ ai_gen_id }}">
+      <div 
+        class="ai-shipping-bar__fill-{{ ai_gen_id }} {% if is_qualified %}qualified{% endif %}"
+        role="progressbar"
+        aria-valuenow="{{ progress_percent | round }}"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-label="Free shipping progress"
+      ></div>
+    </div>
+  </div>
+</free-shipping-bar-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class FreeShippingBar{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+      }
+
+      connectedCallback() {
+        this.setupCartListener();
+      }
+
+      setupCartListener() {
+        document.addEventListener('cart:updated', () => {
+          this.updateProgress();
+        });
+      }
+
+      updateProgress() {
+        fetch(window.Shopify.routes.root + 'cart.js')
+          .then(response => response.json())
+          .then(cart => {
+            const currency = cart.currency;
+            const cartTotal = cart.total_price;
+            
+            const thresholds = {
+              'SEK': {{ block.settings.threshold_sek | times: 100 }},
+              'NOK': {{ block.settings.threshold_nok | times: 100 }},
+              'EUR': {{ block.settings.threshold_eur | times: 100 }},
+              'USD': {{ block.settings.threshold_usd | times: 100 }},
+              'GBP': {{ block.settings.threshold_gbp | times: 100 }},
+              'DKK': {{ block.settings.threshold_dkk | times: 100 }},
+              'CAD': {{ block.settings.threshold_cad | times: 100 }},
+              'AED': {{ block.settings.threshold_aed | times: 100 }},
+              'AUD': {{ block.settings.threshold_aud | times: 100 }}
+            };
+            
+            const threshold = thresholds[currency] || 0;
+            const remaining = threshold - cartTotal;
+            const progressPercent = Math.min((cartTotal / threshold) * 100, 100);
+            
+            const fillElement = this.querySelector('.ai-shipping-bar__fill-{{ ai_gen_id }}');
+            const messageElement = this.querySelector('.ai-shipping-bar__message-{{ ai_gen_id }}');
+            
+            if (fillElement) {
+              fillElement.style.width = progressPercent + '%';
+              fillElement.setAttribute('aria-valuenow', Math.round(progressPercent));
+              
+              if (cartTotal >= threshold) {
+                fillElement.classList.add('qualified');
+              } else {
+                fillElement.classList.remove('qualified');
+              }
+            }
+            
+            if (messageElement && remaining > 0) {
+              const formattedRemaining = this.formatMoney(remaining, currency);
+              const progressMessage = '{{ block.settings.progress_message }}'.replace('[amount]', formattedRemaining);
+              messageElement.innerHTML = progressMessage;
+            } else if (messageElement) {
+              messageElement.innerHTML = '{{ block.settings.qualified_message }}';
+            }
+          });
+      }
+
+      formatMoney(cents, currency) {
+        const amount = (cents / 100).toFixed(2);
+        const formats = {
+          'SEK': amount.replace('.00', '') + ' kr',
+          'NOK': amount.replace('.00', '') + ' kr',
+          'EUR': amount.replace('.00', '') + ' €',
+          'USD': '$' + amount.replace('.00', ''),
+          'GBP': '£' + amount.replace('.00', ''),
+          'DKK': amount.replace('.00', '') + ' kr',
+          'CAD': '$' + amount.replace('.00', ''),
+          'AED': amount.replace('.00', '') + ' AED',
+          'AUD': '$' + amount.replace('.00', '')
+        };
+        
+        return formats[currency] || amount + ' ' + currency;
+      }
+    }
+
+    customElements.define('free-shipping-bar-{{ ai_gen_id }}', FreeShippingBar{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Free shipping progress",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Thresholds"
+    },
+    {
+      "type": "paragraph",
+      "content": "Set free shipping threshold for each currency (enter amount without decimals)"
+    },
+    {
+      "type": "text",
+      "id": "threshold_sek",
+      "label": "SEK threshold",
+      "default": "1000"
+    },
+    {
+      "type": "text",
+      "id": "threshold_nok",
+      "label": "NOK threshold",
+      "default": "1000"
+    },
+    {
+      "type": "text",
+      "id": "threshold_eur",
+      "label": "EUR threshold",
+      "default": "100"
+    },
+    {
+      "type": "text",
+      "id": "threshold_usd",
+      "label": "USD threshold",
+      "default": "100"
+    },
+    {
+      "type": "text",
+      "id": "threshold_gbp",
+      "label": "GBP threshold",
+      "default": "80"
+    },
+    {
+      "type": "text",
+      "id": "threshold_dkk",
+      "label": "DKK threshold",
+      "default": "750"
+    },
+    {
+      "type": "text",
+      "id": "threshold_cad",
+      "label": "CAD threshold",
+      "default": "130"
+    },
+    {
+      "type": "text",
+      "id": "threshold_aed",
+      "label": "AED threshold",
+      "default": "370"
+    },
+    {
+      "type": "text",
+      "id": "threshold_aud",
+      "label": "AUD threshold",
+      "default": "150"
+    },
+    {
+      "type": "header",
+      "content": "Messages"
+    },
+    {
+      "type": "text",
+      "id": "progress_message",
+      "label": "Progress message",
+      "default": "[amount] away from free standard shipping",
+      "info": "Use [amount] as placeholder for remaining amount"
+    },
+    {
+      "type": "text",
+      "id": "qualified_message",
+      "label": "Qualified message",
+      "default": "You qualify for free standard shipping"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "text_font",
+      "label": "Font",
+      "default": "poppins_n4"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "select",
+      "id": "text_transform",
+      "label": "Text transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "letter_spacing",
+      "label": "Letter spacing",
+      "min": 0,
+      "max": 3,
+      "step": 0.5,
+      "unit": "px",
+      "default": 1
+    },
+    {
+      "type": "select",
+      "id": "amount_font_weight",
+      "label": "Amount font weight",
+      "options": [
+        {
+          "value": "400",
+          "label": "Normal"
+        },
+        {
+          "value": "500",
+          "label": "Medium"
+        },
+        {
+          "value": "600",
+          "label": "Semi-bold"
+        },
+        {
+          "value": "700",
+          "label": "Bold"
+        }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#303030"
+    },
+    {
+      "type": "color",
+      "id": "track_color",
+      "label": "Track color",
+      "default": "#e8e8e8"
+    },
+    {
+      "type": "color",
+      "id": "fill_color",
+      "label": "Progress color",
+      "default": "#303030"
+    },
+    {
+      "type": "color",
+      "id": "qualified_color",
+      "label": "Qualified color",
+      "default": "#1c1c1c"
+    },
+    {
+      "type": "range",
+      "id": "bar_height",
+      "label": "Bar height",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "bar_border_radius",
+      "label": "Bar border radius",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "default": 2
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "vertical_padding",
+      "label": "Vertical padding",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "message_spacing",
+      "label": "Message spacing",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "Free shipping progress"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,38 @@
+{%- comment -%}
+FREE SHIPPING BAR – Multi-currency version
+{%- endcomment -%}
+
+{%- liquid
+  assign calculated_total_price = 0
+  for line_item in cart.items
+    if line_item.requires_shipping
+      assign calculated_total_price = calculated_total_price | plus: line_item.final_line_price
+    endif
+  endfor
+
+  assign total_cart_discount = 0
+  for discount_application in cart.cart_level_discount_applications
+    assign total_cart_discount = total_cart_discount | plus: discount_application.total_allocated_amount
+  endfor
+  assign calculated_total_price = calculated_total_price | minus: total_cart_discount
+  assign currency = cart.currency.iso_code
+-%}
+
+{%- case currency -%}
+  {%- when 'SEK' -%}{%- assign free_shipping_threshold = 1499 -%}
+  {%- when 'NOK' -%}{%- assign free_shipping_threshold = 1499 -%}
+  {%- when 'EUR' -%}{%- assign free_shipping_threshold = 149 -%}
+  {%- when 'USD' -%}{%- assign free_shipping_threshold = 299 -%}
+  {%- when 'GBP' -%}{%- assign free_shipping_threshold = 149 -%}
+  {%- when 'DKK' -%}{%- assign free_shipping_threshold = 999 -%}
+  {%- when 'CAD' -%}{%- assign free_shipping_threshold = 299 -%}
+  {%- when 'AED' -%}{%- assign free_shipping_threshold = 499 -%}
+  {%- when 'AUD' -%}{%- assign free_shipping_threshold = 299 -%}
+  {%- else -%}{%- assign free_shipping_threshold = settings.cart_free_shipping_threshold -%}
+{%- endcase -%}
+
+{%- if cart.requires_shipping -%}
+  <free-shipping-bar class="free-shipping-bar" threshold="{{ free_shipping_threshold }}" total-price="{{ calculated_total_price }}" reached-message="{{ 'cart.free_shipping_bar.limit_reached_html' | t | escape }}" unreached-message="{{ 'cart.free_shipping_bar.limit_unreached_html' | t | escape }}">
+    <span class="text-subdued">&nbsp;</span>
+  </free-shipping-bar>
+{%- endif -%}

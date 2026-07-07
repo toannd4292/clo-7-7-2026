@@ -1,0 +1,363 @@
+<!doctype html>
+
+<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
+
+  <head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7791DT9B2Q"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-7791DT9B2Q');
+</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"></script>
+
+    <title>{% if page_title == blank %}{{ shop.name }}{% else %}{{ page_title }}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% endif %}</title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon -%}
+      <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 96 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180 }}">
+    {%- endif -%}
+
+    {%- comment -%}Few prefetch to increase performance on commonly used third-parties{%- endcomment -%}
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+
+    {%- unless settings.heading_font.system? -%}
+      <link rel="preload" href="{{ settings.heading_font | font_url }}" as="font" type="font/woff2" crossorigin>
+    {%- endunless -%}
+
+    {%- unless settings.text_font.system? -%}
+      <link rel="preload" href="{{ settings.text_font | font_url }}" as="font" type="font/woff2" crossorigin>
+    {%- endunless -%}
+
+    {%- render 'social-meta-tags' -%}
+    {%- render 'microdata-schema' -%}
+    {%- render 'css-variables' -%}
+    {%- render 'js-variables' -%}
+
+    {%- if request.page_type == 'gift_card' -%}
+      <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    {%- endif -%}
+
+    <script type="importmap">
+      {%- comment -%}On Safari 16.3 and lower, a polyfill is used to load importmap{%- endcomment -%}
+      {
+        "imports": {
+          "vendor": "{{ 'vendor.min.js' | asset_url }}",
+          "theme": "{{ 'theme.js' | asset_url }}",
+          "photoswipe": "{{ 'photoswipe.min.js' | asset_url }}"
+        }
+      }
+    </script>
+
+    <script type="module" src="{{ 'vendor.min.js' | asset_url }}"></script>
+    <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
+
+    {{ content_for_header }}
+
+    {{- 'theme.css' | asset_url | stylesheet_tag: preload: true -}}
+  </head>
+
+  {% liquid
+    assign features_class = ''
+  
+    if settings.show_button_transition
+      assign features_class = features_class | append: 'features--button-transition '
+    endif
+  
+    if settings.show_image_zoom_on_hover
+      assign features_class = features_class | append: 'features--zoom-image '
+    endif
+  %}
+
+  <body class="{{ features_class }} color-scheme color-scheme--{{ settings.default_color_scheme.id }} 
+{% if template contains 'product'  %}
+{{ product.handle  }}-sn
+{% endif %}">
+ <script type="text/javascript" defer src="https://conversion.klarnaservices.com/kc.js"></script>  
+<script defer>  
+  function ensureAPPRLTrackingExists(callback) {  
+    if (typeof APPRL !== 'undefined' && APPRL.Tracking) {  
+      callback();  
+    } else {  
+      setTimeout(() => ensureAPPRLTrackingExists(callback), 100);  
+    }  
+  }  
+  ensureAPPRLTrackingExists(() => {  
+    let klarnaDistalphalanx = document.cookie.split("; ").find((row) => row.startsWith("caprl-distalphalanx="))?.split("=")[1]?.split("|")[0];  
+    if (!klarnaDistalphalanx) {  
+      APPRL.Tracking.saveCrossbrowserDataOnCookie();  
+    }  
+  });  
+</script>
+    {%- render 'shadow-dom-templates' -%}
+
+    <loading-bar class="loading-bar" aria-hidden="true"></loading-bar>
+    <a href="#main" allow-hash-change class="skip-to-content sr-only">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    <span id="header-scroll-tracker" style="position: absolute; width: 1px; height: 1px; top: var(--header-scroll-tracker-offset, 10px); left: 0;">
+      {%- comment -%}
+        This allows our theme to track when the user has scrolled a given amount of pixels, without relying on a global scroll listener. This helps
+        to improve performance and reduce reflows.
+      {%- endcomment -%}
+    </span>
+
+    {%- if request.page_type != 'password' -%}
+      {%- sections 'header-group' -%}
+      {%- sections 'overlay-group' -%}
+    {%- endif -%}
+
+    <main id="main" class="anchor">
+      {{ content_for_layout }}
+
+      {%- comment -%}
+      IMPLEMENTATION NOTE: For best semantics, having the footer group outside the main would be slightly better, but
+        moving it inside the main allows to have all the sections (including sections inside the footer group) to be
+        consecutive, and hence having a cleaner margin collapsing management.
+      {%- endcomment -%}
+      {%- if request.page_type != 'password' -%}
+        {%- sections 'footer-group' -%}
+      {%- endif -%}
+    </main>
+    <script>
+(function(){
+  const msg = "Only one at a time. She's that special";
+  const BLOCK = 422;
+  const EXCLUDED_PRODUCTS = ['clo-la-bag'];
+
+  async function getCart(){
+    try {
+      return await fetch("/cart.js").then(r => r.json());
+    } catch(e) {
+      return { items: [] };
+    }
+  }
+
+  const productIdCache = {};
+  async function getProductIdForVariant(variantId){
+    if (productIdCache[variantId] !== undefined) {
+      return productIdCache[variantId];
+    }
+
+    let result = { productId: null, handle: null };
+
+
+    document.querySelectorAll('[data-product-json]').forEach(el => {
+      if (result.productId) return;
+      try {
+        const data = JSON.parse(el.textContent);
+        const variant = (data.variants || []).find(v => v.id.toString() === variantId.toString());
+        if (variant) {
+          result = { productId: (data.id || variant.product_id), handle: data.handle };
+        }
+      } catch(e) {}
+    });
+
+    if (!result.productId) {
+      try {
+        const productsData = await fetch('/products.json?limit=250').then(r => r.json());
+        for (const product of (productsData.products || [])) {
+          const variant = product.variants.find(v => v.id.toString() === variantId.toString());
+          if (variant) {
+            result = { productId: product.id, handle: product.handle };
+            break;
+          }
+        }
+      } catch(e) {}
+    }
+
+    productIdCache[variantId] = result;
+    return result;
+  }
+
+  function showBanner(){
+    const buyButtons = document.querySelector('buy-buttons');
+    if (!buyButtons) return;
+
+    const existingBanner = buyButtons.querySelector('.banner--error');
+    if (existingBanner) existingBanner.remove();
+
+    const bannerElement = document.createRange().createContextualFragment(`
+      <div class="banner banner--error" role="alert">
+        ${msg}
+      </div>
+    `).firstElementChild;
+
+    buyButtons.prepend(bannerElement);
+    setTimeout(() => bannerElement.remove(), 2500);
+  }
+
+  function blockedResponse(){
+    return new Response(
+      JSON.stringify({ description: msg, status: "error" }),
+      {
+        status: BLOCK,
+        statusText: "Blocked",
+        headers: { 'Content-Type': 'application/json' }
+      }
+    );
+  }
+
+  const _fetch = window.fetch;
+
+  window.fetch = async function(i, o){
+    const u = (typeof i === "string" ? i : i.url) || "";
+
+    if (!u.includes("/cart/add")) {
+      return _fetch.apply(this, arguments);
+    }
+
+    let variantId = null;
+    if (o && o.body) {
+      const body = o.body;
+      if (typeof body === "string") {
+        if (body.includes("id=")) {
+          const match = body.match(/id=(\d+)/);
+          variantId = match ? match[1] : null;
+        } else {
+          try {
+            const parsed = JSON.parse(body);
+            variantId = parsed.id || parsed.variant_id;
+          } catch(e) {}
+        }
+      } else if (body instanceof FormData) {
+        variantId = body.get('id');
+      }
+    }
+    if (!variantId && u.includes("id=")) {
+      const match = u.match(/id=(\d+)/);
+      variantId = match ? match[1] : null;
+    }
+
+    if (!variantId) {
+      return _fetch.apply(this, arguments);
+    }
+
+    const cart = await getCart();
+    const cartItems = cart.items || [];
+
+    const sameVariantInCart = cartItems.find(item => item.variant_id.toString() === variantId.toString());
+    if (sameVariantInCart) {
+      const product = await getProductIdForVariant(variantId);
+      if (product.handle && EXCLUDED_PRODUCTS.includes(product.handle)) {
+        return _fetch.apply(this, arguments);
+      }
+      setTimeout(showBanner, 50);
+      return blockedResponse();
+    }
+
+    const { productId, handle } = await getProductIdForVariant(variantId);
+
+    if (handle && EXCLUDED_PRODUCTS.includes(handle)) {
+      return _fetch.apply(this, arguments);
+    }
+
+    if (productId) {
+      const existingItem = cartItems.find(item => item.product_id.toString() === productId.toString());
+      if (existingItem) {
+        setTimeout(showBanner, 50);
+        return blockedResponse();
+      }
+    }
+
+    return _fetch.apply(this, arguments);
+  };
+})();
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var phoneInputs = document.querySelectorAll("input[id^='phone']");
+
+  phoneInputs.forEach(function(input) {
+    var originalName = input.getAttribute("name");
+    var opts = {
+      separateDialCode: true,
+      initialCountry: "se",
+      preferredCountries: ["se"],
+      formatOnDisplay: true,
+      utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"
+    };
+    if (originalName) {
+      opts.hiddenInput = originalName;
+      input.removeAttribute("name");
+    }
+
+    var iti = window.intlTelInput(input, opts);
+
+    input.addEventListener("open:countrydropdown", function() {
+      document.body.style.overflow = "hidden";
+      document.body.dataset.itiLocked = "1";
+    });
+
+    input.addEventListener("close:countrydropdown", function() {
+      if (document.body.dataset.itiLocked) {
+        document.body.style.overflow = "";
+        delete document.body.dataset.itiLocked;
+      }
+    });
+
+    if (input.form) {
+      input.form.addEventListener("submit", function() {
+        if (!originalName) {
+          input.value = iti.getNumber();
+        }
+      });
+    }
+  });
+});
+</script>
+
+<style>
+  .iti__flag-box, .iti__country-name {
+    margin-right: 6px;
+    color: black;
+}
+</style>
+
+<script>
+/* Cookie consent + Klaviyo anti-stacking */
+(function() {
+  var CONSENT_KEY = 'clo_la_cookie_consent';
+
+  if (localStorage.getItem(CONSENT_KEY)) {
+    window.__cookieConsentHandled = true;
+    return;
+  }
+
+  window.__cookieConsentHandled = false;
+
+  // Dölj Klaviyo-formulär via CSS tills samtycke ges
+  var style = document.createElement('style');
+  style.id = 'kl-block-style';
+  style.textContent = '.klaviyo-form-wrapper, .needsclick.kl-private-reset-css-Xuajs1 { display: none !important; }';
+  document.head.appendChild(style);
+
+  function markHandled(action) {
+    localStorage.setItem(CONSENT_KEY, action);
+    window.__cookieConsentHandled = true;
+    var s = document.getElementById('kl-block-style');
+    if (s) s.remove();
+    document.dispatchEvent(new Event('clo:consentHandled'));
+  }
+
+  // Lyssna på Shopifys Customer Privacy API
+  document.addEventListener('visitorConsentCollected', function() {
+    markHandled('shopify');
+  });
+})();
+</script>
+</body>
+</html>
