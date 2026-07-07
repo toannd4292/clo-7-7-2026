@@ -88,8 +88,10 @@
       "sold_out_button": "Utsolgt",
       "unavailable_button": "Utilgjengelig",
       "choose_options": "Velg alternativer",
+      "choose_options_with_title": "Velg alternativer for {{ title }}",
       "view_details": "Vis detaljer",
       "added_to_cart": "Lagt til i handlekurv!",
+      "added_to_cart_with_title": "{{ product_title }} er lagt i handlekurven.",
       "sold_out_badge": "Utsolgt",
       "on_sale_badge": "På salg",
       "discount_badge_html": "Spar {{ savings }}",
@@ -382,6 +384,10 @@
       "one_result": "Det er en fraktpris til din adresse:",
       "multiple_results": "Det er flere fraktpriser til din adresse:",
       "error": "Én eller flere feil oppstod under innhenting av fraktpriser:"
+    },
+    "discount": {
+      "label": "Rabattkode",
+      "error": "Skriv inn en gyldig rabattkode"
     }
   },
   "404": {

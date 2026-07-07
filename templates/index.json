@@ -1,1 +1,1159 @@
-{"sections":{"slideshow":{"type":"slideshow","blocks":{"slide-2":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/Banner_Desktop_Summer_2026.png","mobile_image":"shopify:\/\/shop_images\/Banner_mobil_summer_2026_collection.png","subheading":"","title":"","mobile_text_position":"place-self-center text-center","desktop_text_position":"sm:place-self-center sm:text-center","content_max_width":700,"button_1_text":"","button_1_link":"shopify:\/\/collections\/shop-all","button_1_style":"outline","button_1_background":"#e1e1e1","button_1_text_color":"#000000","button_2_text":"","button_2_link":"shopify:\/\/products\/stella-midi","button_2_style":"outline","button_2_background":"#ffffff","button_2_text_color":"#000000","background":"","background_opacity":51,"text_color":"#ffffff","border_color":"","gradient_overlay":"","newsletter_width":500,"newsletter_width_mobile":300,"show_form":false,"form_heading":"Something special is coming","submit_button":"Notify me","button_3_background":"#ffffff","button_3_text_color":"#000000","show_countdown":false,"expiry":"2025-09-25 00:00","countdown_heading":"Next drop","bg":"#000000","text_colorr":"#ffffff"}},"image_gG87A8":{"type":"image","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/Banner_SBeauty_Weekend_53036824-6c2f-4048-8578-d7a11f66bd56.jpg","mobile_image":"shopify:\/\/shop_images\/SB_mobilbanner_1b8b36ec-073e-4667-a52d-9271ce4260d2.jpg","subheading":"Spend 800 SEK or more and receive the Glow Icons Set. Value 977 SEK.","title":"your gift this weekend","mobile_text_position":"place-self-center text-center","desktop_text_position":"sm:place-self-center sm:text-center","content_max_width":400,"button_1_text":"","button_1_link":"","button_1_style":"solid","button_1_background":"#ffffff","button_1_text_color":"#000000","button_2_text":"","button_2_link":"","button_2_style":"outline","button_2_background":"#ffffff","button_2_text_color":"#000000","background":"","background_opacity":51,"text_color":"#ffffff","border_color":"","gradient_overlay":"","newsletter_width":500,"newsletter_width_mobile":300,"show_form":false,"form_heading":"Something special is coming","submit_button":"Notify me","button_3_background":"#ffffff","button_3_text_color":"#000000","show_countdown":false,"expiry":"2025-09-25 00:00","countdown_heading":"Next drop","bg":"#000000","text_colorr":"#ffffff"}},"image_cftktn":{"type":"image","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/Banner_PC_Weekend_2.jpg","mobile_image":"shopify:\/\/shop_images\/mailbanner_PC.jpg","subheading":"spend  800 sek and get 2 full size products from paulas choice. Value 1090 sek","title":"your gift this weekend","mobile_text_position":"place-self-center text-center","desktop_text_position":"sm:place-self-center sm:text-center","content_max_width":400,"button_1_text":"","button_1_link":"","button_1_style":"solid","button_1_background":"#ffffff","button_1_text_color":"#000000","button_2_text":"","button_2_link":"","button_2_style":"outline","button_2_background":"#ffffff","button_2_text_color":"#000000","background":"","background_opacity":51,"text_color":"#ffffff","border_color":"","gradient_overlay":"","newsletter_width":500,"newsletter_width_mobile":300,"show_form":false,"form_heading":"Something special is coming","submit_button":"Notify me","button_3_background":"#ffffff","button_3_text_color":"#000000","show_countdown":false,"expiry":"2025-09-25 00:00","countdown_heading":"Next drop","bg":"#000000","text_colorr":"#ffffff"}}},"block_order":["slide-2","image_gG87A8","image_cftktn"],"settings":{"allow_transparent_header":true,"show_next_section_button":false,"media_size":"auto","show_initial_transition":false,"autoplay":true,"autoplay_pause_on_video":true,"cycle_speed":5,"background":"#ffffff","controls_color":"#ffffff"}},"featured_collections_j7qMQP":{"type":"featured-collections","blocks":{"collection_GmfwFC":{"type":"collection","disabled":true,"settings":{"collection":"spring-collection","products_count":6,"title":"","link_url":"","link_text":""}}},"block_order":["collection_GmfwFC"],"name":"t:sections.featured_collections.presets.featured_collections.name","settings":{"color_scheme":"","separate_section_with_border":true,"hide_product_information":false,"stack_products":false,"products_per_row_mobile":"2","products_per_row_desktop":5,"horizontal_spacing_factor":1,"vertical_spacing_factor":1,"subheading":""}},"slideshow_R6Fkxm":{"type":"slideshow","blocks":{"image_QPEVdF":{"type":"image","name":"Banner PJ","disabled":true,"settings":{"image":"shopify:\/\/shop_images\/Namnlos_3200_x_1200_px.png","mobile_image":"shopify:\/\/shop_images\/Banner_mobil_spring_2026_collection_6.png","subheading":"<strong>clo-la x GLOWiD <\/strong>","title":"A little love story","mobile_text_position":"place-self-center text-center","desktop_text_position":"sm:place-self-center sm:text-center","content_max_width":780,"button_1_text":"","button_1_link":"https:\/\/www.clo-la.com\/products\/clo-la-x-glowid-lounge-pyjama-set","button_1_style":"solid","button_1_background":"#ffffff","button_1_text_color":"#000000","button_2_text":"","button_2_link":"","button_2_style":"outline","button_2_background":"#ffffff","button_2_text_color":"#000000","background":"","background_opacity":50,"text_color":"#ffffff","border_color":"","gradient_overlay":"linear-gradient(180deg, rgba(54, 54, 54, 0.2), rgba(4, 4, 4, 0.65) 100%)","newsletter_width":500,"newsletter_width_mobile":300,"show_form":false,"form_heading":"Something special is coming","submit_button":"Notify me","button_3_background":"#ffffff","button_3_text_color":"#000000","show_countdown":false,"expiry":"2025-09-25 00:00","countdown_heading":"Next drop","bg":"#000000","text_colorr":"#ffffff"}}},"block_order":["image_QPEVdF"],"name":"t:sections.slideshow.presets.slideshow.name","settings":{"allow_transparent_header":true,"show_next_section_button":true,"media_size":"auto","show_initial_transition":false,"autoplay":true,"autoplay_pause_on_video":true,"cycle_speed":5,"background":"#000000","controls_color":"#ffffff"}},"featured-collections":{"type":"featured-collections","blocks":{"collection_CHWixc":{"type":"collection","settings":{"collection":"new-in","products_count":12,"title":"New Arrivals","link_url":"https:\/\/www.clo-la.com\/collections\/new-in","link_text":"View all"}},"collection_dKdHYf":{"type":"collection","disabled":true,"settings":{"collection":"","products_count":8,"title":"","link_url":"","link_text":"View all"}}},"block_order":["collection_CHWixc","collection_dKdHYf"],"settings":{"color_scheme":"scheme-1","separate_section_with_border":false,"hide_product_information":false,"stack_products":true,"products_per_row_mobile":"2","products_per_row_desktop":3,"horizontal_spacing_factor":0.2,"vertical_spacing_factor":0.2,"subheading":""}},"featured_collections_EQgwJK":{"type":"featured-collections","blocks":{"collection_GVVg97":{"type":"collection","settings":{"collection":"sale","products_count":12,"title":"SALE UP TO 50%","link_url":"shopify:\/\/collections\/sale","link_text":"View all"}},"collection_gDciUQ":{"type":"collection","disabled":true,"settings":{"collection":"christmas","products_count":8,"title":"","link_url":"","link_text":"View all"}}},"block_order":["collection_GVVg97","collection_gDciUQ"],"disabled":true,"name":"t:sections.featured_collections.presets.featured_collections.name","settings":{"color_scheme":"","separate_section_with_border":true,"hide_product_information":false,"stack_products":false,"products_per_row_mobile":"2","products_per_row_desktop":4,"horizontal_spacing_factor":1,"vertical_spacing_factor":1,"subheading":""}},"collection_list_d3VdhM":{"type":"collection-list","name":"t:sections.collection_list.presets.collection_list.name","settings":{"color_scheme":"","separate_section_with_border":true,"image_size":"auto","show_text_outside":false,"space_items":true,"stack_collections":true,"collections_per_row_mobile":"1","collections_per_row_desktop":3,"subheading":"","title":"","content":""}},"slideshow_nndRYG":{"type":"slideshow","blocks":{"image_kNzmra":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/PJ_Banner_Desktop_3200_x_1200_px_2.png","mobile_image":"shopify:\/\/shop_images\/Banner_mobil_spring_2026_collection_3.png","subheading":"","title":"COMING SOON","mobile_text_position":"place-self-center text-center","desktop_text_position":"sm:place-self-center sm:text-center","content_max_width":780,"button_1_text":"","button_1_link":"https:\/\/www.clo-la.com\/products\/clo-la-x-glowid-lounge-pyjama-set","button_1_style":"solid","button_1_background":"#ffffff","button_1_text_color":"#000000","button_2_text":"","button_2_link":"","button_2_style":"solid","button_2_background":"#ffffff","button_2_text_color":"#000000","background":"","background_opacity":50,"text_color":"#ffffff","border_color":"","gradient_overlay":"linear-gradient(180deg, rgba(54, 54, 54, 0.2), rgba(4, 4, 4, 0.65) 100%)","newsletter_width":500,"newsletter_width_mobile":300,"show_form":false,"form_heading":"Something special is coming","submit_button":"Notify me","button_3_background":"#eae4e5","button_3_text_color":"#000000","show_countdown":true,"expiry":"2026-02-27 07:00","countdown_heading":"","bg":"#ffffff","text_colorr":"#1c1c1c"}}},"block_order":["image_kNzmra"],"disabled":true,"name":"t:sections.slideshow.presets.slideshow.name","settings":{"allow_transparent_header":true,"show_next_section_button":true,"media_size":"auto","show_initial_transition":false,"autoplay":false,"autoplay_pause_on_video":false,"cycle_speed":5,"background":"#000000","controls_color":"#ffffff"}},"shop_the_look_X8Ntr9":{"type":"shop-the-look","blocks":{"look_ad6iqF":{"type":"look","settings":{"image":"shopify:\/\/shop_images\/Holiday_Produktserie_Banner_Mobile_04cd3202-193b-46c3-869e-74a845a1f755.jpg","hot_spots_background":"#ffffff","product_1":"christa","product_1_horizontal_position":35,"product_1_vertical_position":35,"product_2":"","product_2_horizontal_position":34,"product_2_vertical_position":65,"product_3":"","product_3_horizontal_position":66,"product_3_vertical_position":42,"product_4":"","product_4_horizontal_position":85,"product_4_vertical_position":85}},"look_Uy3nyM":{"type":"look","settings":{"image":"shopify:\/\/shop_images\/Cindy_e-com_3.jpg","hot_spots_background":"#ffffff","product_1":"cindy","product_1_horizontal_position":35,"product_1_vertical_position":35,"product_2":"","product_2_horizontal_position":34,"product_2_vertical_position":65,"product_3":"","product_3_horizontal_position":66,"product_3_vertical_position":42,"product_4":"","product_4_horizontal_position":85,"product_4_vertical_position":85}},"look_97ynRN":{"type":"look","settings":{"image":"shopify:\/\/shop_images\/Holiday_Produktserie_Banner_Mobile_04cd3202-193b-46c3-869e-74a845a1f755.jpg","hot_spots_background":"#ffffff","product_1":"cindy-ruched","product_1_horizontal_position":35,"product_1_vertical_position":35,"product_2":"","product_2_horizontal_position":34,"product_2_vertical_position":65,"product_3":"","product_3_horizontal_position":66,"product_3_vertical_position":42,"product_4":"","product_4_horizontal_position":85,"product_4_vertical_position":85}},"look_ViHzpE":{"type":"look","settings":{"image":"shopify:\/\/shop_images\/Holiday_Produktserie_Banner_Mobile_04cd3202-193b-46c3-869e-74a845a1f755.jpg","hot_spots_background":"#ffffff","product_1":"bolero-ruched","product_1_horizontal_position":35,"product_1_vertical_position":35,"product_2":"","product_2_horizontal_position":34,"product_2_vertical_position":65,"product_3":"","product_3_horizontal_position":66,"product_3_vertical_position":42,"product_4":"","product_4_horizontal_position":85,"product_4_vertical_position":85}},"look_ex8wK7":{"type":"look","settings":{"image":"shopify:\/\/shop_images\/Holiday_Produktserie_Banner_Mobile_04cd3202-193b-46c3-869e-74a845a1f755.jpg","hot_spots_background":"#ffffff","product_1":"colette","product_1_horizontal_position":35,"product_1_vertical_position":35,"product_2":"","product_2_horizontal_position":34,"product_2_vertical_position":65,"product_3":"","product_3_horizontal_position":66,"product_3_vertical_position":42,"product_4":"","product_4_horizontal_position":85,"product_4_vertical_position":85}}},"block_order":["look_ad6iqF","look_Uy3nyM","look_97ynRN","look_ViHzpE","look_ex8wK7"],"disabled":true,"name":"t:sections.shop_the_look.presets.shop_the_look.name","settings":{"color_scheme":"","separate_section_with_border":false,"subheading":"","title":"Holiday collection","content":"","popover_title":"Holiday collection"}},"slideshow_QrXmFq":{"type":"slideshow","blocks":{"image_gNmNAd":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/shop_all_dresses_NY.jpg","mobile_image":"shopify:\/\/shop_images\/Cocomaxie-comimage5.jpg","subheading":"","title":"shop all dresses","mobile_text_position":"place-self-center text-center","desktop_text_position":"sm:place-self-center sm:text-center","content_max_width":780,"button_1_text":"","button_1_link":"shopify:\/\/collections\/dresses","button_1_style":"solid","button_1_background":"#ffffff","button_1_text_color":"#000000","button_2_text":"","button_2_link":"","button_2_style":"outline","button_2_background":"#ffffff","button_2_text_color":"#000000","background":"","background_opacity":0,"text_color":"#ffffff","border_color":"","gradient_overlay":"linear-gradient(180deg, rgba(NaN, NaN, NaN, 0), rgba(4, 4, 4, 0.65) 100%)","newsletter_width":500,"newsletter_width_mobile":300,"show_form":false,"form_heading":"Something special is coming","submit_button":"Notify me","button_3_background":"#ffffff","button_3_text_color":"#000000","show_countdown":false,"expiry":"2025-09-25 00:00","countdown_heading":"Next drop","bg":"#000000","text_colorr":"#ffffff"}}},"block_order":["image_gNmNAd"],"disabled":true,"name":"t:sections.slideshow.presets.slideshow.name","settings":{"allow_transparent_header":true,"show_next_section_button":false,"media_size":"auto","show_initial_transition":false,"autoplay":true,"autoplay_pause_on_video":true,"cycle_speed":5,"background":"#000000","controls_color":"#ffffff"}},"multiple_media_with_text_8Ni9RP":{"type":"multiple-media-with-text","blocks":{"image_XpfytM":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/gift_banner_bfb12df5-c6db-4399-8fd7-a8339b94d9cc.jpg","rotation":0}},"image_GXMpK7":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/giftbanner_2.jpg","rotation":0}}},"block_order":["image_XpfytM","image_GXMpK7"],"disabled":true,"name":"t:sections.multiple_media_with_text.presets.multiple_media_with_text.name","settings":{"color_scheme":"","reveal_on_scroll":true,"separate_section_with_border":false,"media_position_desktop":"before_text","media_position_mobile":"before_text","media_layout":"overlap","media_alignment":"center","media_alignment_offset":0,"media_mobile_alignment_offset":0,"text_alignment":"center","subheading":"the Glow Icons Set","title":"your gift this weekend","content":"<p>An exclusive clo-la x Rebecca Stella Beauty gift, curated by Rebecca. The Glow Icons Set includes three full size glow essentials designed to hydrate, smooth, and light up your skin all season.<br\/>Value 977 SEK.<br\/><br\/><br\/><br\/><br\/><br\/><br\/><br\/><br\/><\/p>","button_1_text":"","button_1_link":"shopify:\/\/collections\/new-in","button_1_style":"solid","button_2_text":"","button_2_link":"","button_2_style":"solid"}},"video_p87ptg":{"type":"video","blocks":{"play_ERjdwn":{"type":"play","settings":{"icon_color":"#ffffff"}},"heading_K4jtxa":{"type":"heading","settings":{"text":"The clo-la tote","heading_tag":"h2"}}},"block_order":["play_ERjdwn","heading_K4jtxa"],"name":"t:sections.video.presets.video.name","settings":{"autoplay":true,"show_controls":true,"video_size":"md","video":"shopify:\/\/files\/videos\/Sequence 02_2.mp4","mobile_video":"shopify:\/\/files\/videos\/tote bag video mobile.mp4","external_video_url":"https:\/\/www.youtube.com\/watch?v=_9VUPq3SxOc","text_color":"#ffffff"}},"rich_text_mQmHMC":{"type":"rich-text","blocks":{"button_endbaW":{"type":"button","settings":{"style":"solid","text":"I need the tote","url":"shopify:\/\/products\/clo-la-bag","background":"","text_color":""}}},"block_order":["button_endbaW"],"name":"t:sections.rich_text.presets.rich_text.name","settings":{"color_scheme":"","separate_section_with_border":true,"content_width":"sm","text_position":"center","remove_vertical_spacing":false}},"slideshow_JgjTW9":{"type":"slideshow","blocks":{"image_CJjQPG":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/Banner_Desktop_Spring_2026_d62d8e21-f461-42db-8e36-a424802af4df.png","mobile_image":"shopify:\/\/shop_images\/Banner_mobil_spring_2026_collection_9.png","subheading":"","title":"Bestsellers","mobile_text_position":"place-self-center text-center","desktop_text_position":"sm:place-self-center sm:text-center","content_max_width":780,"button_1_text":"","button_1_link":"shopify:\/\/collections\/most-loved-test","button_1_style":"solid","button_1_background":"#ffffff","button_1_text_color":"#000000","button_2_text":"","button_2_link":"","button_2_style":"outline","button_2_background":"#ffffff","button_2_text_color":"#000000","background":"","background_opacity":0,"text_color":"#ffffff","border_color":"","gradient_overlay":"linear-gradient(180deg, rgba(NaN, NaN, NaN, 0), rgba(4, 4, 4, 0.65) 100%)","newsletter_width":500,"newsletter_width_mobile":300,"show_form":false,"form_heading":"Something special is coming","submit_button":"Notify me","button_3_background":"#ffffff","button_3_text_color":"#000000","show_countdown":false,"expiry":"2025-09-25 00:00","countdown_heading":"Next drop","bg":"#000000","text_colorr":"#ffffff"}}},"block_order":["image_CJjQPG"],"name":"t:sections.slideshow.presets.slideshow.name","settings":{"allow_transparent_header":true,"show_next_section_button":false,"media_size":"auto","show_initial_transition":false,"autoplay":true,"autoplay_pause_on_video":true,"cycle_speed":5,"background":"#000000","controls_color":"#ffffff"}},"multiple_media_with_text_faLmUT":{"type":"multiple-media-with-text","blocks":{"image_EGMNYC":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/Rita_Tote_1_polaroid_a45f93f5-eb20-4bbe-92b7-e5fe9cd89a11.jpg","rotation":0}}},"block_order":["image_EGMNYC"],"disabled":true,"name":"t:sections.multiple_media_with_text.presets.multiple_media_with_text.name","settings":{"color_scheme":"scheme-2914ac25-6775-4843-bfa3-f5722b24e44a","reveal_on_scroll":true,"separate_section_with_border":true,"media_position_desktop":"before_text","media_position_mobile":"before_text","media_layout":"overlap","media_alignment":"center","media_alignment_offset":0,"media_mobile_alignment_offset":0,"text_alignment":"center","subheading":"SIGNATURES","title":"<a href=\"\/products\/clo-la-bag\" title=\"TOTE BAG\">clo-la Tote<\/a>","content":"<p>Our signature tote -bold, timeless, and effortlessly chic and chunky.<br\/><br\/><\/p>","button_1_text":"I need it!","button_1_link":"shopify:\/\/products\/clo-la-bag","button_1_style":"solid","button_2_text":"","button_2_link":"shopify:\/\/products\/clo-la-bag","button_2_style":"solid"}},"multi-column":{"type":"multi-column","blocks":{"image_with_text_QkNXP9":{"type":"image_with_text","settings":{"image":"shopify:\/\/shop_images\/IMG_6087.jpg","title":"@viktoriasilverstedt","heading_tag":"h6","content":"","link_url":"shopify:\/\/products\/cienna-dress","link_text":""}},"image_with_text_dXPwYL":{"type":"image_with_text","settings":{"image":"shopify:\/\/shop_images\/katiamosally_2.jpg","title":"@katiamosally","heading_tag":"h6","content":"","link_url":"shopify:\/\/products\/cindy-ruched-1","link_text":""}},"image_with_text_px7KM9":{"type":"image_with_text","settings":{"image":"shopify:\/\/shop_images\/hairtalkbyemelie.jpg","title":"@hairtalkbyemelie","heading_tag":"h6","content":"","link_url":"shopify:\/\/products\/bolero-faux-fur","link_text":""}},"image_with_text_DfXJTX":{"type":"image_with_text","settings":{"image":"shopify:\/\/shop_images\/hannafriberg.jpg","title":"@hannafriberg","heading_tag":"h6","content":"","link_url":"shopify:\/\/products\/cara-maxi-dress","link_text":""}},"column-1":{"type":"image_with_text","disabled":true,"settings":{"title":"@jessicawahlgrennorman","heading_tag":"h6","content":"","link_url":"shopify:\/\/products\/cara-off-shoulder-dress","link_text":""}}},"block_order":["image_with_text_QkNXP9","image_with_text_dXPwYL","image_with_text_px7KM9","image_with_text_DfXJTX","column-1"],"name":"A seen on","settings":{"color_scheme":"scheme-1","separate_section_with_border":false,"columns_per_row":4,"stack_on_mobile":false,"overlap_image":false,"content_alignment":"start","text_alignment":"start","spacing":"xs","subheading":"as seen on <a href=\"\/pages\/as-seen-on\" title=\"As seen on\">View gallery<\/a>","title":"","content":""}},"collection_list_HctYTE":{"type":"collection-list","blocks":{"collection_gyK7Dd":{"type":"collection","disabled":true,"settings":{"color_scheme":"","collection":"spring-collection","image":"shopify:\/\/shop_images\/Collection_Banner_Desktop_Mobile_1500_x_1500_px.png","expand_collection":false,"content_position":"place-self-end-start text-start","subheading":"","title":"","button_text":"Pre-spring collection","button_link":"https:\/\/www.clo-la.com\/collections\/spring-collection","button_style":"link","overlay_color":"#000000","overlay_opacity":0}},"collection_BDUJXY":{"type":"collection","disabled":true,"settings":{"color_scheme":"","collection":"new-years","image":"shopify:\/\/shop_images\/New_year_startpage_12ffac68-5cc6-4f5f-a29a-027e197b85ac.jpg","expand_collection":false,"content_position":"place-self-end-start text-start","subheading":"","title":"","button_text":"Party collection","button_link":"","button_style":"link","overlay_color":"#000000","overlay_opacity":0}},"collection_9CNbX4":{"type":"collection","settings":{"color_scheme":"","collection":"casual-chic-dresses","image":"shopify:\/\/shop_images\/COLLECTIONS_1500x1500_1500_x_1500_px_6.png","expand_collection":false,"content_position":"place-self-end-start text-start","subheading":"","title":"","button_text":"Casual Chic","button_link":"","button_style":"link","overlay_color":"#000000","overlay_opacity":0}},"collection_iiyNqM":{"type":"collection","settings":{"color_scheme":"","collection":"occasion-dresses","image":"shopify:\/\/shop_images\/COLLECTIONS_1500x1500_1500_x_1500_px_7.png","expand_collection":false,"content_position":"place-self-end-start text-start","subheading":"","title":"","button_text":"Occasion","button_link":"","button_style":"link","overlay_color":"#000000","overlay_opacity":0}},"collection_6tw88c":{"type":"collection","settings":{"color_scheme":"","collection":"resort-dresses","image":"shopify:\/\/shop_images\/COLLECTIONS_1500x1500_1500_x_1500_px_9.png","expand_collection":false,"content_position":"place-self-end-start text-start","subheading":"","title":"","button_text":"Resort","button_link":"","button_style":"link","overlay_color":"#000000","overlay_opacity":0}},"collection_cLDrc9":{"type":"collection","settings":{"color_scheme":"","collection":"a-night-out-dresses","image":"shopify:\/\/shop_images\/COLLECTIONS_1500x1500_1500_x_1500_px_8.png","expand_collection":true,"content_position":"place-self-end-start text-start","subheading":"","title":"","button_text":"A Night Out","button_link":"","button_style":"link","overlay_color":"#000000","overlay_opacity":0}},"collection_JYWjtp":{"type":"collection","disabled":true,"settings":{"color_scheme":"","collection":"christmas","image":"shopify:\/\/shop_images\/Cindy_Burgundy_Banner_collection.png","expand_collection":false,"content_position":"place-self-end-start text-start","subheading":"","title":"","button_text":"Burgundy collection","button_link":"shopify:\/\/collections\/christmas","button_style":"link","overlay_color":"#000000","overlay_opacity":0}},"collection_BrhdY8":{"type":"collection","disabled":true,"settings":{"color_scheme":"","collection":"birthday-drop-fall-party","image":"shopify:\/\/shop_images\/tote_startpage.jpg","expand_collection":false,"content_position":"place-self-end-start text-start","subheading":"","title":"","button_text":"clo-la tote bag","button_link":"shopify:\/\/products\/clo-la-bag","button_style":"link","overlay_color":"#000000","overlay_opacity":0}},"collection_g6BaeX":{"type":"collection","disabled":true,"settings":{"color_scheme":"","collection":"launch-drop","image":"shopify:\/\/shop_images\/launch_drop_startpage_611413a1-b1a2-4f9e-81ca-1fbe4e450418.jpg","expand_collection":false,"content_position":"place-self-end-start text-start","subheading":"","title":"","button_text":"Launch drop","button_link":"shopify:\/\/collections\/launch-drop","button_style":"link","overlay_color":"#000000","overlay_opacity":0}}},"block_order":["collection_gyK7Dd","collection_BDUJXY","collection_9CNbX4","collection_iiyNqM","collection_6tw88c","collection_cLDrc9","collection_JYWjtp","collection_BrhdY8","collection_g6BaeX"],"name":"t:sections.collection_list.presets.collection_list.name","settings":{"color_scheme":"","separate_section_with_border":true,"image_size":"auto","show_text_outside":false,"space_items":false,"stack_collections":true,"collections_per_row_mobile":"2","collections_per_row_desktop":2,"subheading":"","title":"","content":""}},"rich_text_QWcxQT":{"type":"rich-text","blocks":{"subheading_wf38FB":{"type":"subheading","settings":{"text":""}}},"block_order":["subheading_wf38FB"],"name":"t:sections.rich_text.presets.rich_text.name","settings":{"color_scheme":"","separate_section_with_border":false,"content_width":"sm","text_position":"center","remove_vertical_spacing":false}},"slideshow_ffHtC4":{"type":"slideshow","blocks":{"image_MGx9Mn":{"type":"image","settings":{"image":"shopify:\/\/shop_images\/About_us_B_W_desktop.jpg","mobile_image":"shopify:\/\/shop_images\/About_us_B_W_mobile.jpg","subheading":"","title":"about us","mobile_text_position":"place-self-center text-center","desktop_text_position":"sm:place-self-center sm:text-center","content_max_width":780,"button_1_text":"","button_1_link":"shopify:\/\/pages\/about-us","button_1_style":"solid","button_1_background":"#ffffff","button_1_text_color":"#000000","button_2_text":"","button_2_link":"","button_2_style":"outline","button_2_background":"#ffffff","button_2_text_color":"#000000","background":"","background_opacity":30,"text_color":"#ffffff","border_color":"","gradient_overlay":"linear-gradient(180deg, rgba(54, 54, 54, 0.2), rgba(4, 4, 4, 0.65) 100%)","newsletter_width":500,"newsletter_width_mobile":300,"show_form":false,"form_heading":"Something special is coming","submit_button":"Notify me","button_3_background":"#ffffff","button_3_text_color":"#000000","show_countdown":false,"expiry":"2025-09-25 00:00","countdown_heading":"Next drop","bg":"#000000","text_colorr":"#ffffff"}}},"block_order":["image_MGx9Mn"],"name":"t:sections.slideshow.presets.slideshow.name","settings":{"allow_transparent_header":true,"show_next_section_button":false,"media_size":"auto","show_initial_transition":false,"autoplay":true,"autoplay_pause_on_video":true,"cycle_speed":5,"background":"#000000","controls_color":"#ffffff"}},"17736522270da573cb":{"type":"_blocks","settings":{}},"1776188473f1a88cc2":{"type":"_blocks","settings":{}},"17773002676c5c638a":{"type":"_blocks","blocks":{"ai_gen_block_090fa8c_34BkhD":{"type":"ai_gen_block_090fa8c","settings":{"threshold_sek":"1499","threshold_nok":"1499","threshold_eur":"149","threshold_usd":"300","threshold_gbp":"149","threshold_dkk":"999","threshold_cad":"299","threshold_aed":"499","threshold_aud":"249","progress_message":"[amount] away from free standard shipping","qualified_message":"You qualify for free standard shipping","text_font":"poppins_n4","text_size":12,"text_transform":"uppercase","letter_spacing":1,"amount_font_weight":"600","text_color":"#303030","track_color":"#e8e8e8","fill_color":"#303030","qualified_color":"#1c1c1c","bar_height":3,"bar_border_radius":2,"vertical_padding":16,"message_spacing":10},"blocks":{}}},"block_order":["ai_gen_block_090fa8c_34BkhD"],"settings":{}}},"order":["slideshow","featured_collections_j7qMQP","slideshow_R6Fkxm","featured-collections","featured_collections_EQgwJK","collection_list_d3VdhM","slideshow_nndRYG","shop_the_look_X8Ntr9","slideshow_QrXmFq","multiple_media_with_text_8Ni9RP","video_p87ptg","rich_text_mQmHMC","slideshow_JgjTW9","multiple_media_with_text_faLmUT","multi-column","collection_list_HctYTE","rich_text_QWcxQT","slideshow_ffHtC4","17736522270da573cb","1776188473f1a88cc2","17773002676c5c638a"]}
+{
+  "sections": {
+    "slideshow": {
+      "type": "slideshow",
+      "blocks": {
+        "slide-2": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Banner_Desktop_Summer_2026.png",
+            "mobile_image": "shopify://shop_images/Banner_mobil_summer_2026_collection.png",
+            "subheading": "",
+            "title": "",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "content_max_width": 700,
+            "button_1_text": "",
+            "button_1_link": "shopify://collections/shop-all",
+            "button_1_style": "outline",
+            "button_1_background": "#e1e1e1",
+            "button_1_text_color": "#000000",
+            "button_2_text": "",
+            "button_2_link": "shopify://products/stella-midi",
+            "button_2_style": "outline",
+            "button_2_background": "#ffffff",
+            "button_2_text_color": "#000000",
+            "background": "",
+            "background_opacity": 51,
+            "text_color": "#ffffff",
+            "border_color": "",
+            "gradient_overlay": "",
+            "newsletter_width": 500,
+            "newsletter_width_mobile": 300,
+            "show_form": false,
+            "form_heading": "Something special is coming",
+            "submit_button": "Notify me",
+            "button_3_background": "#ffffff",
+            "button_3_text_color": "#000000",
+            "show_countdown": false,
+            "expiry": "2025-09-25 00:00",
+            "countdown_heading": "Next drop",
+            "bg": "#000000",
+            "text_colorr": "#ffffff"
+          }
+        },
+        "image_gG87A8": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Banner_SBeauty_Weekend_53036824-6c2f-4048-8578-d7a11f66bd56.jpg",
+            "mobile_image": "shopify://shop_images/SB_mobilbanner_1b8b36ec-073e-4667-a52d-9271ce4260d2.jpg",
+            "subheading": "Spend 800 SEK or more and receive the Glow Icons Set. Value 977 SEK.",
+            "title": "your gift this weekend",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "content_max_width": 400,
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_1_style": "solid",
+            "button_1_background": "#ffffff",
+            "button_1_text_color": "#000000",
+            "button_2_text": "",
+            "button_2_link": "",
+            "button_2_style": "outline",
+            "button_2_background": "#ffffff",
+            "button_2_text_color": "#000000",
+            "background": "",
+            "background_opacity": 51,
+            "text_color": "#ffffff",
+            "border_color": "",
+            "gradient_overlay": "",
+            "newsletter_width": 500,
+            "newsletter_width_mobile": 300,
+            "show_form": false,
+            "form_heading": "Something special is coming",
+            "submit_button": "Notify me",
+            "button_3_background": "#ffffff",
+            "button_3_text_color": "#000000",
+            "show_countdown": false,
+            "expiry": "2025-09-25 00:00",
+            "countdown_heading": "Next drop",
+            "bg": "#000000",
+            "text_colorr": "#ffffff"
+          }
+        },
+        "image_cftktn": {
+          "type": "image",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Banner_PC_Weekend_2.jpg",
+            "mobile_image": "shopify://shop_images/mailbanner_PC.jpg",
+            "subheading": "spend  800 sek and get 2 full size products from paulas choice. Value 1090 sek",
+            "title": "your gift this weekend",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "content_max_width": 400,
+            "button_1_text": "",
+            "button_1_link": "",
+            "button_1_style": "solid",
+            "button_1_background": "#ffffff",
+            "button_1_text_color": "#000000",
+            "button_2_text": "",
+            "button_2_link": "",
+            "button_2_style": "outline",
+            "button_2_background": "#ffffff",
+            "button_2_text_color": "#000000",
+            "background": "",
+            "background_opacity": 51,
+            "text_color": "#ffffff",
+            "border_color": "",
+            "gradient_overlay": "",
+            "newsletter_width": 500,
+            "newsletter_width_mobile": 300,
+            "show_form": false,
+            "form_heading": "Something special is coming",
+            "submit_button": "Notify me",
+            "button_3_background": "#ffffff",
+            "button_3_text_color": "#000000",
+            "show_countdown": false,
+            "expiry": "2025-09-25 00:00",
+            "countdown_heading": "Next drop",
+            "bg": "#000000",
+            "text_colorr": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "slide-2",
+        "image_gG87A8",
+        "image_cftktn"
+      ],
+      "settings": {
+        "allow_transparent_header": true,
+        "show_next_section_button": false,
+        "media_size": "auto",
+        "show_initial_transition": false,
+        "autoplay": true,
+        "autoplay_pause_on_video": true,
+        "cycle_speed": 5,
+        "background": "#ffffff",
+        "controls_color": "#ffffff"
+      }
+    },
+    "featured_collections_j7qMQP": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_GmfwFC": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "spring-collection",
+            "products_count": 6,
+            "title": "",
+            "link_url": "",
+            "link_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_GmfwFC"
+      ],
+      "name": "t:sections.featured_collections.presets.featured_collections.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "hide_product_information": false,
+        "stack_products": false,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 5,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": ""
+      }
+    },
+    "slideshow_R6Fkxm": {
+      "type": "slideshow",
+      "blocks": {
+        "image_QPEVdF": {
+          "type": "image",
+          "name": "Banner PJ",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Namnlos_3200_x_1200_px.png",
+            "mobile_image": "shopify://shop_images/Banner_mobil_spring_2026_collection_6.png",
+            "subheading": "<strong>clo-la x GLOWiD </strong>",
+            "title": "A little love story",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "content_max_width": 780,
+            "button_1_text": "",
+            "button_1_link": "https://www.clo-la.com/products/clo-la-x-glowid-lounge-pyjama-set",
+            "button_1_style": "solid",
+            "button_1_background": "#ffffff",
+            "button_1_text_color": "#000000",
+            "button_2_text": "",
+            "button_2_link": "",
+            "button_2_style": "outline",
+            "button_2_background": "#ffffff",
+            "button_2_text_color": "#000000",
+            "background": "",
+            "background_opacity": 50,
+            "text_color": "#ffffff",
+            "border_color": "",
+            "gradient_overlay": "linear-gradient(180deg, rgba(54, 54, 54, 0.2), rgba(4, 4, 4, 0.65) 100%)",
+            "newsletter_width": 500,
+            "newsletter_width_mobile": 300,
+            "show_form": false,
+            "form_heading": "Something special is coming",
+            "submit_button": "Notify me",
+            "button_3_background": "#ffffff",
+            "button_3_text_color": "#000000",
+            "show_countdown": false,
+            "expiry": "2025-09-25 00:00",
+            "countdown_heading": "Next drop",
+            "bg": "#000000",
+            "text_colorr": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "image_QPEVdF"
+      ],
+      "name": "t:sections.slideshow.presets.slideshow.name",
+      "settings": {
+        "allow_transparent_header": true,
+        "show_next_section_button": true,
+        "media_size": "auto",
+        "show_initial_transition": false,
+        "autoplay": true,
+        "autoplay_pause_on_video": true,
+        "cycle_speed": 5,
+        "background": "#000000",
+        "controls_color": "#ffffff"
+      }
+    },
+    "featured-collections": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_CHWixc": {
+          "type": "collection",
+          "settings": {
+            "collection": "new-in",
+            "products_count": 12,
+            "title": "New Arrivals",
+            "link_url": "https://www.clo-la.com/collections/new-in",
+            "link_text": "View all"
+          }
+        },
+        "collection_dKdHYf": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "",
+            "products_count": 8,
+            "title": "",
+            "link_url": "",
+            "link_text": "View all"
+          }
+        }
+      },
+      "block_order": [
+        "collection_CHWixc",
+        "collection_dKdHYf"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "separate_section_with_border": false,
+        "hide_product_information": false,
+        "stack_products": true,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 3,
+        "horizontal_spacing_factor": 0.2,
+        "vertical_spacing_factor": 0.2,
+        "subheading": ""
+      }
+    },
+    "featured_collections_EQgwJK": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_GVVg97": {
+          "type": "collection",
+          "settings": {
+            "collection": "sale",
+            "products_count": 12,
+            "title": "SALE UP TO 50%",
+            "link_url": "shopify://collections/sale",
+            "link_text": "View all"
+          }
+        },
+        "collection_gDciUQ": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "collection": "christmas",
+            "products_count": 8,
+            "title": "",
+            "link_url": "",
+            "link_text": "View all"
+          }
+        }
+      },
+      "block_order": [
+        "collection_GVVg97",
+        "collection_gDciUQ"
+      ],
+      "disabled": true,
+      "name": "t:sections.featured_collections.presets.featured_collections.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "hide_product_information": false,
+        "stack_products": false,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": ""
+      }
+    },
+    "collection_list_d3VdhM": {
+      "type": "collection-list",
+      "name": "t:sections.collection_list.presets.collection_list.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "image_size": "auto",
+        "show_text_outside": false,
+        "space_items": true,
+        "stack_collections": true,
+        "collections_per_row_desktop": 3,
+        "collections_per_row_mobile": "1",
+        "subheading": "",
+        "title": "",
+        "content": ""
+      }
+    },
+    "slideshow_nndRYG": {
+      "type": "slideshow",
+      "blocks": {
+        "image_kNzmra": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/PJ_Banner_Desktop_3200_x_1200_px_2.png",
+            "mobile_image": "shopify://shop_images/Banner_mobil_spring_2026_collection_3.png",
+            "subheading": "",
+            "title": "COMING SOON",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "content_max_width": 780,
+            "button_1_text": "",
+            "button_1_link": "https://www.clo-la.com/products/clo-la-x-glowid-lounge-pyjama-set",
+            "button_1_style": "solid",
+            "button_1_background": "#ffffff",
+            "button_1_text_color": "#000000",
+            "button_2_text": "",
+            "button_2_link": "",
+            "button_2_style": "solid",
+            "button_2_background": "#ffffff",
+            "button_2_text_color": "#000000",
+            "background": "",
+            "background_opacity": 50,
+            "text_color": "#ffffff",
+            "border_color": "",
+            "gradient_overlay": "linear-gradient(180deg, rgba(54, 54, 54, 0.2), rgba(4, 4, 4, 0.65) 100%)",
+            "newsletter_width": 500,
+            "newsletter_width_mobile": 300,
+            "show_form": false,
+            "form_heading": "Something special is coming",
+            "submit_button": "Notify me",
+            "button_3_background": "#eae4e5",
+            "button_3_text_color": "#000000",
+            "show_countdown": true,
+            "expiry": "2026-02-27 07:00",
+            "countdown_heading": "",
+            "bg": "#ffffff",
+            "text_colorr": "#1c1c1c"
+          }
+        }
+      },
+      "block_order": [
+        "image_kNzmra"
+      ],
+      "disabled": true,
+      "name": "t:sections.slideshow.presets.slideshow.name",
+      "settings": {
+        "allow_transparent_header": true,
+        "show_next_section_button": true,
+        "media_size": "auto",
+        "show_initial_transition": false,
+        "autoplay": false,
+        "autoplay_pause_on_video": false,
+        "cycle_speed": 5,
+        "background": "#000000",
+        "controls_color": "#ffffff"
+      }
+    },
+    "shop_the_look_X8Ntr9": {
+      "type": "shop-the-look",
+      "blocks": {
+        "look_ad6iqF": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/Holiday_Produktserie_Banner_Mobile_04cd3202-193b-46c3-869e-74a845a1f755.jpg",
+            "hot_spots_background": "#ffffff",
+            "product_1": "christa",
+            "product_1_horizontal_position": 35,
+            "product_1_vertical_position": 35,
+            "product_2": "",
+            "product_2_horizontal_position": 34,
+            "product_2_vertical_position": 65,
+            "product_3": "",
+            "product_3_horizontal_position": 66,
+            "product_3_vertical_position": 42,
+            "product_4": "",
+            "product_4_horizontal_position": 85,
+            "product_4_vertical_position": 85
+          }
+        },
+        "look_Uy3nyM": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/Cindy_e-com_3.jpg",
+            "hot_spots_background": "#ffffff",
+            "product_1": "cindy",
+            "product_1_horizontal_position": 35,
+            "product_1_vertical_position": 35,
+            "product_2": "",
+            "product_2_horizontal_position": 34,
+            "product_2_vertical_position": 65,
+            "product_3": "",
+            "product_3_horizontal_position": 66,
+            "product_3_vertical_position": 42,
+            "product_4": "",
+            "product_4_horizontal_position": 85,
+            "product_4_vertical_position": 85
+          }
+        },
+        "look_97ynRN": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/Holiday_Produktserie_Banner_Mobile_04cd3202-193b-46c3-869e-74a845a1f755.jpg",
+            "hot_spots_background": "#ffffff",
+            "product_1": "cindy-ruched",
+            "product_1_horizontal_position": 35,
+            "product_1_vertical_position": 35,
+            "product_2": "",
+            "product_2_horizontal_position": 34,
+            "product_2_vertical_position": 65,
+            "product_3": "",
+            "product_3_horizontal_position": 66,
+            "product_3_vertical_position": 42,
+            "product_4": "",
+            "product_4_horizontal_position": 85,
+            "product_4_vertical_position": 85
+          }
+        },
+        "look_ViHzpE": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/Holiday_Produktserie_Banner_Mobile_04cd3202-193b-46c3-869e-74a845a1f755.jpg",
+            "hot_spots_background": "#ffffff",
+            "product_1": "bolero-ruched",
+            "product_1_horizontal_position": 35,
+            "product_1_vertical_position": 35,
+            "product_2": "",
+            "product_2_horizontal_position": 34,
+            "product_2_vertical_position": 65,
+            "product_3": "",
+            "product_3_horizontal_position": 66,
+            "product_3_vertical_position": 42,
+            "product_4": "",
+            "product_4_horizontal_position": 85,
+            "product_4_vertical_position": 85
+          }
+        },
+        "look_ex8wK7": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/Holiday_Produktserie_Banner_Mobile_04cd3202-193b-46c3-869e-74a845a1f755.jpg",
+            "hot_spots_background": "#ffffff",
+            "product_1": "colette",
+            "product_1_horizontal_position": 35,
+            "product_1_vertical_position": 35,
+            "product_2": "",
+            "product_2_horizontal_position": 34,
+            "product_2_vertical_position": 65,
+            "product_3": "",
+            "product_3_horizontal_position": 66,
+            "product_3_vertical_position": 42,
+            "product_4": "",
+            "product_4_horizontal_position": 85,
+            "product_4_vertical_position": 85
+          }
+        }
+      },
+      "block_order": [
+        "look_ad6iqF",
+        "look_Uy3nyM",
+        "look_97ynRN",
+        "look_ViHzpE",
+        "look_ex8wK7"
+      ],
+      "disabled": true,
+      "name": "t:sections.shop_the_look.presets.shop_the_look.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "subheading": "",
+        "title": "Holiday collection",
+        "content": "",
+        "popover_title": "Holiday collection"
+      }
+    },
+    "slideshow_QrXmFq": {
+      "type": "slideshow",
+      "blocks": {
+        "image_gNmNAd": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/shop_all_dresses_NY.jpg",
+            "mobile_image": "shopify://shop_images/Cocomaxie-comimage5.jpg",
+            "subheading": "",
+            "title": "shop all dresses",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "content_max_width": 780,
+            "button_1_text": "",
+            "button_1_link": "shopify://collections/dresses",
+            "button_1_style": "solid",
+            "button_1_background": "#ffffff",
+            "button_1_text_color": "#000000",
+            "button_2_text": "",
+            "button_2_link": "",
+            "button_2_style": "outline",
+            "button_2_background": "#ffffff",
+            "button_2_text_color": "#000000",
+            "background": "",
+            "background_opacity": 0,
+            "text_color": "#ffffff",
+            "border_color": "",
+            "gradient_overlay": "linear-gradient(180deg, rgba(NaN, NaN, NaN, 0), rgba(4, 4, 4, 0.65) 100%)"
+          }
+        }
+      },
+      "block_order": [
+        "image_gNmNAd"
+      ],
+      "disabled": true,
+      "name": "t:sections.slideshow.presets.slideshow.name",
+      "settings": {
+        "allow_transparent_header": true,
+        "show_next_section_button": false,
+        "media_size": "auto",
+        "show_initial_transition": false,
+        "autoplay": true,
+        "autoplay_pause_on_video": true,
+        "cycle_speed": 5,
+        "background": "#000000",
+        "controls_color": "#ffffff"
+      }
+    },
+    "multiple_media_with_text_8Ni9RP": {
+      "type": "multiple-media-with-text",
+      "blocks": {
+        "image_XpfytM": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gift_banner_bfb12df5-c6db-4399-8fd7-a8339b94d9cc.jpg",
+            "rotation": 0
+          }
+        },
+        "image_GXMpK7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/giftbanner_2.jpg",
+            "rotation": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_XpfytM",
+        "image_GXMpK7"
+      ],
+      "disabled": true,
+      "name": "t:sections.multiple_media_with_text.presets.multiple_media_with_text.name",
+      "settings": {
+        "color_scheme": "",
+        "reveal_on_scroll": true,
+        "separate_section_with_border": false,
+        "media_position_desktop": "before_text",
+        "media_position_mobile": "before_text",
+        "media_layout": "overlap",
+        "media_alignment": "center",
+        "media_alignment_offset": 0,
+        "media_mobile_alignment_offset": 0,
+        "text_alignment": "center",
+        "subheading": "the Glow Icons Set",
+        "title": "your gift this weekend",
+        "content": "<p>An exclusive clo-la x Rebecca Stella Beauty gift, curated by Rebecca. The Glow Icons Set includes three full size glow essentials designed to hydrate, smooth, and light up your skin all season.<br/>Value 977 SEK.<br/><br/><br/><br/><br/><br/><br/><br/><br/></p>",
+        "button_1_text": "",
+        "button_1_link": "shopify://collections/new-in",
+        "button_1_style": "solid",
+        "button_2_text": "",
+        "button_2_link": "",
+        "button_2_style": "solid"
+      }
+    },
+    "video_p87ptg": {
+      "type": "video",
+      "blocks": {
+        "play_ERjdwn": {
+          "type": "play",
+          "settings": {
+            "icon_color": "#ffffff"
+          }
+        },
+        "heading_K4jtxa": {
+          "type": "heading",
+          "settings": {
+            "text": "The clo-la tote",
+            "heading_tag": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "play_ERjdwn",
+        "heading_K4jtxa"
+      ],
+      "name": "t:sections.video.presets.video.name",
+      "settings": {
+        "autoplay": true,
+        "show_controls": true,
+        "video_size": "md",
+        "video": "shopify://files/videos/Sequence 02_2.mp4",
+        "mobile_video": "shopify://files/videos/tote bag video mobile.mp4",
+        "external_video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "text_color": "#ffffff"
+      }
+    },
+    "rich_text_mQmHMC": {
+      "type": "rich-text",
+      "blocks": {
+        "button_endbaW": {
+          "type": "button",
+          "settings": {
+            "style": "solid",
+            "text": "I need the tote",
+            "url": "shopify://products/clo-la-bag",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "button_endbaW"
+      ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "content_width": "sm",
+        "text_position": "center",
+        "remove_vertical_spacing": false
+      }
+    },
+    "slideshow_JgjTW9": {
+      "type": "slideshow",
+      "blocks": {
+        "image_CJjQPG": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Banner_Desktop_Spring_2026_d62d8e21-f461-42db-8e36-a424802af4df.png",
+            "mobile_image": "shopify://shop_images/Banner_mobil_spring_2026_collection_9.png",
+            "subheading": "",
+            "title": "Bestsellers",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "content_max_width": 780,
+            "button_1_text": "",
+            "button_1_link": "shopify://collections/most-loved-test",
+            "button_1_style": "solid",
+            "button_1_background": "#ffffff",
+            "button_1_text_color": "#000000",
+            "button_2_text": "",
+            "button_2_link": "",
+            "button_2_style": "outline",
+            "button_2_background": "#ffffff",
+            "button_2_text_color": "#000000",
+            "background": "",
+            "background_opacity": 0,
+            "text_color": "#ffffff",
+            "border_color": "",
+            "gradient_overlay": "linear-gradient(180deg, rgba(NaN, NaN, NaN, 0), rgba(4, 4, 4, 0.65) 100%)"
+          }
+        }
+      },
+      "block_order": [
+        "image_CJjQPG"
+      ],
+      "name": "t:sections.slideshow.presets.slideshow.name",
+      "settings": {
+        "allow_transparent_header": true,
+        "show_next_section_button": false,
+        "media_size": "auto",
+        "show_initial_transition": false,
+        "autoplay": true,
+        "autoplay_pause_on_video": true,
+        "cycle_speed": 5,
+        "background": "#000000",
+        "controls_color": "#ffffff"
+      }
+    },
+    "multiple_media_with_text_faLmUT": {
+      "type": "multiple-media-with-text",
+      "blocks": {
+        "image_EGMNYC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Rita_Tote_1_polaroid_a45f93f5-eb20-4bbe-92b7-e5fe9cd89a11.jpg",
+            "rotation": 0
+          }
+        }
+      },
+      "block_order": [
+        "image_EGMNYC"
+      ],
+      "disabled": true,
+      "name": "t:sections.multiple_media_with_text.presets.multiple_media_with_text.name",
+      "settings": {
+        "color_scheme": "scheme-2914ac25-6775-4843-bfa3-f5722b24e44a",
+        "reveal_on_scroll": true,
+        "separate_section_with_border": true,
+        "media_position_desktop": "before_text",
+        "media_position_mobile": "before_text",
+        "media_layout": "overlap",
+        "media_alignment": "center",
+        "media_alignment_offset": 0,
+        "media_mobile_alignment_offset": 0,
+        "text_alignment": "center",
+        "subheading": "SIGNATURES",
+        "title": "<a href=\"/products/clo-la-bag\" title=\"TOTE BAG\">clo-la Tote</a>",
+        "content": "<p>Our signature tote -bold, timeless, and effortlessly chic and chunky.<br/><br/></p>",
+        "button_1_text": "I need it!",
+        "button_1_link": "shopify://products/clo-la-bag",
+        "button_1_style": "solid",
+        "button_2_text": "",
+        "button_2_link": "shopify://products/clo-la-bag",
+        "button_2_style": "solid"
+      }
+    },
+    "multi-column": {
+      "type": "multi-column",
+      "blocks": {
+        "image_with_text_QkNXP9": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify://shop_images/IMG_6087.jpg",
+            "title": "@viktoriasilverstedt",
+            "heading_tag": "h6",
+            "content": "",
+            "link_url": "shopify://products/cienna-dress",
+            "link_text": ""
+          }
+        },
+        "image_with_text_dXPwYL": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify://shop_images/katiamosally_2.jpg",
+            "title": "@katiamosally",
+            "heading_tag": "h6",
+            "content": "",
+            "link_url": "shopify://products/cindy-ruched-1",
+            "link_text": ""
+          }
+        },
+        "image_with_text_px7KM9": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify://shop_images/hairtalkbyemelie.jpg",
+            "title": "@hairtalkbyemelie",
+            "heading_tag": "h6",
+            "content": "",
+            "link_url": "shopify://products/bolero-faux-fur",
+            "link_text": ""
+          }
+        },
+        "image_with_text_DfXJTX": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "shopify://shop_images/hannafriberg.jpg",
+            "title": "@hannafriberg",
+            "heading_tag": "h6",
+            "content": "",
+            "link_url": "shopify://products/cara-maxi-dress",
+            "link_text": ""
+          }
+        },
+        "column-1": {
+          "type": "image_with_text",
+          "disabled": true,
+          "settings": {
+            "title": "@jessicawahlgrennorman",
+            "heading_tag": "h6",
+            "content": "",
+            "link_url": "shopify://products/cara-off-shoulder-dress",
+            "link_text": ""
+          }
+        }
+      },
+      "block_order": [
+        "image_with_text_QkNXP9",
+        "image_with_text_dXPwYL",
+        "image_with_text_px7KM9",
+        "image_with_text_DfXJTX",
+        "column-1"
+      ],
+      "name": "A seen on",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "separate_section_with_border": false,
+        "columns_per_row": 4,
+        "stack_on_mobile": false,
+        "overlap_image": false,
+        "content_alignment": "start",
+        "text_alignment": "start",
+        "spacing": "xs",
+        "subheading": "as seen on <a href=\"/pages/as-seen-on\" title=\"As seen on\">View gallery</a>",
+        "title": "",
+        "content": ""
+      }
+    },
+    "collection_list_HctYTE": {
+      "type": "collection-list",
+      "blocks": {
+        "collection_gyK7Dd": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "",
+            "collection": "spring-collection",
+            "image": "shopify://shop_images/Collection_Banner_Desktop_Mobile_1500_x_1500_px.png",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "Pre-spring collection",
+            "button_link": "https://www.clo-la.com/collections/spring-collection",
+            "button_style": "link",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "collection_BDUJXY": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "",
+            "collection": "new-years",
+            "image": "shopify://shop_images/New_year_startpage_12ffac68-5cc6-4f5f-a29a-027e197b85ac.jpg",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "Party collection",
+            "button_link": "",
+            "button_style": "link",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "collection_9CNbX4": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "",
+            "collection": "casual-chic-dresses",
+            "image": "shopify://shop_images/COLLECTIONS_1500x1500_1500_x_1500_px_6.png",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "Casual Chic",
+            "button_link": "",
+            "button_style": "link",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "collection_iiyNqM": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "",
+            "collection": "occasion-dresses",
+            "image": "shopify://shop_images/COLLECTIONS_1500x1500_1500_x_1500_px_7.png",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "Occasion",
+            "button_link": "",
+            "button_style": "link",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "collection_6tw88c": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "",
+            "collection": "resort-dresses",
+            "image": "shopify://shop_images/COLLECTIONS_1500x1500_1500_x_1500_px_9.png",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "Resort",
+            "button_link": "",
+            "button_style": "link",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "collection_cLDrc9": {
+          "type": "collection",
+          "settings": {
+            "color_scheme": "",
+            "collection": "a-night-out-dresses",
+            "image": "shopify://shop_images/COLLECTIONS_1500x1500_1500_x_1500_px_8.png",
+            "expand_collection": true,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "A Night Out",
+            "button_link": "",
+            "button_style": "link",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "collection_JYWjtp": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "",
+            "collection": "christmas",
+            "image": "shopify://shop_images/Cindy_Burgundy_Banner_collection.png",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "Burgundy collection",
+            "button_link": "shopify://collections/christmas",
+            "button_style": "link",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "collection_BrhdY8": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "",
+            "collection": "birthday-drop-fall-party",
+            "image": "shopify://shop_images/tote_startpage.jpg",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "clo-la tote bag",
+            "button_link": "shopify://products/clo-la-bag",
+            "button_style": "link",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        },
+        "collection_g6BaeX": {
+          "type": "collection",
+          "disabled": true,
+          "settings": {
+            "color_scheme": "",
+            "collection": "launch-drop",
+            "image": "shopify://shop_images/launch_drop_startpage_611413a1-b1a2-4f9e-81ca-1fbe4e450418.jpg",
+            "expand_collection": false,
+            "content_position": "place-self-end-start text-start",
+            "subheading": "",
+            "title": "",
+            "button_text": "Launch drop",
+            "button_link": "shopify://collections/launch-drop",
+            "button_style": "link",
+            "overlay_color": "#000000",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "collection_gyK7Dd",
+        "collection_BDUJXY",
+        "collection_9CNbX4",
+        "collection_iiyNqM",
+        "collection_6tw88c",
+        "collection_cLDrc9",
+        "collection_JYWjtp",
+        "collection_BrhdY8",
+        "collection_g6BaeX"
+      ],
+      "name": "t:sections.collection_list.presets.collection_list.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "image_size": "auto",
+        "show_text_outside": false,
+        "space_items": false,
+        "stack_collections": true,
+        "collections_per_row_desktop": 2,
+        "collections_per_row_mobile": "2",
+        "subheading": "",
+        "title": "",
+        "content": ""
+      }
+    },
+    "rich_text_QWcxQT": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_wf38FB": {
+          "type": "subheading",
+          "settings": {
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "subheading_wf38FB"
+      ],
+      "name": "t:sections.rich_text.presets.rich_text.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "content_width": "sm",
+        "text_position": "center",
+        "remove_vertical_spacing": false
+      }
+    },
+    "slideshow_ffHtC4": {
+      "type": "slideshow",
+      "blocks": {
+        "image_MGx9Mn": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/About_us_B_W_desktop.jpg",
+            "mobile_image": "shopify://shop_images/About_us_B_W_mobile.jpg",
+            "subheading": "",
+            "title": "about us",
+            "mobile_text_position": "place-self-center text-center",
+            "desktop_text_position": "sm:place-self-center sm:text-center",
+            "content_max_width": 780,
+            "button_1_text": "",
+            "button_1_link": "shopify://pages/about-us",
+            "button_1_style": "solid",
+            "button_1_background": "#ffffff",
+            "button_1_text_color": "#000000",
+            "button_2_text": "",
+            "button_2_link": "",
+            "button_2_style": "outline",
+            "button_2_background": "#ffffff",
+            "button_2_text_color": "#000000",
+            "background": "",
+            "background_opacity": 30,
+            "text_color": "#ffffff",
+            "border_color": "",
+            "gradient_overlay": "linear-gradient(180deg, rgba(54, 54, 54, 0.2), rgba(4, 4, 4, 0.65) 100%)"
+          }
+        }
+      },
+      "block_order": [
+        "image_MGx9Mn"
+      ],
+      "name": "t:sections.slideshow.presets.slideshow.name",
+      "settings": {
+        "allow_transparent_header": true,
+        "show_next_section_button": false,
+        "media_size": "auto",
+        "show_initial_transition": false,
+        "autoplay": true,
+        "autoplay_pause_on_video": true,
+        "cycle_speed": 5,
+        "background": "#000000",
+        "controls_color": "#ffffff"
+      }
+    },
+    "17736522270da573cb": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "1776188473f1a88cc2": {
+      "type": "_blocks",
+      "settings": {}
+    },
+    "17773002676c5c638a": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_090fa8c_34BkhD": {
+          "type": "ai_gen_block_090fa8c",
+          "settings": {
+            "threshold_sek": "1499",
+            "threshold_nok": "1499",
+            "threshold_eur": "149",
+            "threshold_usd": "300",
+            "threshold_gbp": "149",
+            "threshold_dkk": "999",
+            "threshold_cad": "299",
+            "threshold_aed": "499",
+            "threshold_aud": "249",
+            "progress_message": "[amount] away from free standard shipping",
+            "qualified_message": "You qualify for free standard shipping",
+            "text_font": "poppins_n4",
+            "text_size": 12,
+            "text_transform": "uppercase",
+            "letter_spacing": 1,
+            "amount_font_weight": "600",
+            "text_color": "#303030",
+            "track_color": "#e8e8e8",
+            "fill_color": "#303030",
+            "qualified_color": "#1c1c1c",
+            "bar_height": 3,
+            "bar_border_radius": 2,
+            "vertical_padding": 16,
+            "message_spacing": 10
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_090fa8c_34BkhD"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "slideshow",
+    "featured_collections_j7qMQP",
+    "slideshow_R6Fkxm",
+    "featured-collections",
+    "featured_collections_EQgwJK",
+    "collection_list_d3VdhM",
+    "slideshow_nndRYG",
+    "shop_the_look_X8Ntr9",
+    "slideshow_QrXmFq",
+    "multiple_media_with_text_8Ni9RP",
+    "video_p87ptg",
+    "rich_text_mQmHMC",
+    "slideshow_JgjTW9",
+    "multiple_media_with_text_faLmUT",
+    "multi-column",
+    "collection_list_HctYTE",
+    "rich_text_QWcxQT",
+    "slideshow_ffHtC4",
+    "17736522270da573cb",
+    "1776188473f1a88cc2",
+    "17773002676c5c638a"
+  ]
+}

@@ -1,1 +1,233 @@
-{"sections":{"countdown_eLLUhj":{"type":"countdown","disabled":true,"name":"t:sections.countdown_timer.presets.countdown_timer.name","settings":{"color_scheme":"","separate_section_with_border":true,"image_size":"auto","subheading":"","title":"","content":"","button_link":"","button_text":"","expiration_date":"2026-06-25 09:00","expiration_behavior":"leave","timer_position":"end","animate_number":true,"flip_background":"","flip_background_opacity":50,"flip_text_color":"","overlay_color":"#000000","overlay_opacity":30}},"main":{"type":"main-product","blocks":{"vendor":{"type":"vendor","settings":{}},"title":{"type":"title","settings":{"heading_tag":"h3"}},"price":{"type":"price","settings":{"show_taxes_notice":false}},"payment_terms":{"type":"payment_terms","settings":{}},"separator":{"type":"separator","disabled":true,"settings":{}},"more_information_Bw7aBx":{"type":"more_information","disabled":true,"settings":{"text":"More information"}},"buy_buttons":{"type":"buy_buttons","settings":{"show_payment_button":false,"show_gift_card_recipient":false,"atc_button_background":"","atc_button_text_color":"","payment_button_background":"","payment_button_text_color":""}},"variant_picker":{"type":"variant_picker","settings":{"hide_sold_out_variants":false,"selector_style":"block","swatch_selector_style":"block_swatch","variant_image_options":"","size_chart_page":"size-chart-pj"}},"inventory_pQHjjF":{"type":"inventory","settings":{"show_in_stock_quantity":false,"low_inventory_threshold":0,"show_progress_bar":false,"progress_bar_max_value":50}},"quantity_selector":{"type":"quantity_selector","disabled":true,"settings":{}},"complementary_products":{"type":"complementary_products","settings":{"title":"Pairs well with","products_count":1,"show_below_gallery":true,"stack_products":true,"show_quick_buy":true}},"liquid_xYddew":{"type":"liquid","disabled":true,"settings":{"liquid":"<div class=\"klaviyo-form-QV6YQ6\"><\/div>"}},"accordion_9xyNNn":{"type":"accordion","settings":{"show_below_gallery":false,"icon":"none","title":"Size Guide","content":"<p><\/p><p><\/p>","liquid":"","page":"size-guide-resort-pyjama"}},"description":{"type":"description","settings":{"collapse_content":true,"show_below_gallery":false}},"accordion_agnkqr":{"type":"accordion","settings":{"show_below_gallery":false,"icon":"none","title":"Shipping","content":"","liquid":"","page":"shipping-image"}},"klarna_on_site_messaging_app_block_gGMbke":{"type":"shopify:\/\/apps\/klarna-on-site-messaging\/blocks\/app-block\/b95936a9-74b6-4a95-8103-6a1b6459c25e","disabled":true,"settings":{"data_key":"credit-promotion-badge","theme":"default","topPadding":"0","bottomPadding":"0","messagePrefix":""}}},"block_order":["vendor","title","price","payment_terms","separator","more_information_Bw7aBx","buy_buttons","variant_picker","inventory_pQHjjF","quantity_selector","complementary_products","liquid_xYddew","accordion_9xyNNn","description","accordion_agnkqr","klarna_on_site_messaging_app_block_gGMbke"],"settings":{"color_scheme":"","container_size":"xl","product_info_size":35,"show_sticky_add_to_cart":true,"center_basic_info":false,"desktop_media_layout":"carousel_thumbnails_bottom","desktop_media_grid_gap":30,"mobile_controls":"dots","enable_media_autoplay":true,"enable_video_looping":true,"enable_image_zoom":true,"max_image_zoom_level":3}},"related-products":{"type":"related-products","settings":{"color_scheme":"","separate_section_with_border":true,"hide_product_information":false,"stack_products":false,"recommendations_count":10,"products_per_row_mobile":"2","products_per_row_desktop":4,"horizontal_spacing_factor":1,"vertical_spacing_factor":1,"subheading":"","title":"Related products","content":""}}},"order":["countdown_eLLUhj","main","related-products"]}
+{
+  "sections": {
+    "countdown_eLLUhj": {
+      "type": "countdown",
+      "disabled": true,
+      "name": "t:sections.countdown_timer.presets.countdown_timer.name",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "image_size": "auto",
+        "subheading": "",
+        "title": "",
+        "content": "",
+        "button_link": "",
+        "button_text": "",
+        "expiration_date": "2026-06-25 09:00",
+        "expiration_behavior": "leave",
+        "timer_position": "end",
+        "animate_number": true,
+        "flip_background": "",
+        "flip_background_opacity": 50,
+        "flip_text_color": "",
+        "overlay_color": "#000000",
+        "overlay_opacity": 30
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "vendor",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_tag": "h3"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
+        "payment_terms": {
+          "type": "payment_terms",
+          "settings": {}
+        },
+        "separator": {
+          "type": "separator",
+          "disabled": true,
+          "settings": {}
+        },
+        "more_information_Bw7aBx": {
+          "type": "more_information",
+          "disabled": true,
+          "settings": {
+            "text": "More information"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": false,
+            "show_gift_card_recipient": false,
+            "atc_button_background": "",
+            "atc_button_text_color": "",
+            "payment_button_background": "",
+            "payment_button_text_color": ""
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_style": "block",
+            "swatch_selector_style": "block_swatch",
+            "variant_image_options": "",
+            "size_chart_page": "size-chart-pj"
+          }
+        },
+        "inventory_pQHjjF": {
+          "type": "inventory",
+          "settings": {
+            "show_in_stock_quantity": false,
+            "low_inventory_threshold": 0,
+            "show_progress_bar": false,
+            "progress_bar_max_value": 50
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "disabled": true,
+          "settings": {}
+        },
+        "complementary_products": {
+          "type": "complementary_products",
+          "settings": {
+            "title": "Pairs well with",
+            "products_count": 1,
+            "show_below_gallery": true,
+            "stack_products": true,
+            "show_quick_buy": true
+          }
+        },
+        "liquid_xYddew": {
+          "type": "liquid",
+          "disabled": true,
+          "settings": {
+            "liquid": "<div class=\"klaviyo-form-QV6YQ6\"></div>"
+          }
+        },
+        "accordion_9xyNNn": {
+          "type": "accordion",
+          "settings": {
+            "show_below_gallery": false,
+            "icon": "none",
+            "title": "Size Guide",
+            "content": "<p></p><p></p>",
+            "liquid": "",
+            "page": "size-guide-resort-pyjama"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "collapse_content": true,
+            "show_below_gallery": false
+          }
+        },
+        "accordion_agnkqr": {
+          "type": "accordion",
+          "settings": {
+            "show_below_gallery": false,
+            "icon": "none",
+            "title": "Shipping",
+            "content": "",
+            "liquid": "",
+            "page": "shipping-image"
+          }
+        },
+        "klarna_on_site_messaging_app_block_gGMbke": {
+          "type": "shopify://apps/klarna-on-site-messaging/blocks/app-block/b95936a9-74b6-4a95-8103-6a1b6459c25e",
+          "disabled": true,
+          "settings": {
+            "data_key": "credit-promotion-badge",
+            "theme": "default",
+            "topPadding": "0",
+            "bottomPadding": "0",
+            "messagePrefix": ""
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "payment_terms",
+        "separator",
+        "more_information_Bw7aBx",
+        "buy_buttons",
+        "variant_picker",
+        "inventory_pQHjjF",
+        "quantity_selector",
+        "complementary_products",
+        "liquid_xYddew",
+        "accordion_9xyNNn",
+        "description",
+        "accordion_agnkqr",
+        "klarna_on_site_messaging_app_block_gGMbke"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "container_size": "xl",
+        "product_info_size": 35,
+        "show_sticky_add_to_cart": true,
+        "center_basic_info": false,
+        "desktop_media_layout": "carousel_thumbnails_bottom",
+        "desktop_media_grid_gap": 30,
+        "mobile_controls": "dots",
+        "enable_media_autoplay": true,
+        "enable_video_looping": true,
+        "enable_image_zoom": true,
+        "max_image_zoom_level": 3
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "hide_product_information": false,
+        "stack_products": false,
+        "recommendations_count": 10,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "title": "Related products",
+        "content": ""
+      }
+    },
+    "d3ada8b4f2222d3b41a": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_QhAwQW": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_QhAwQW"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    }
+  },
+  "order": [
+    "countdown_eLLUhj",
+    "main",
+    "d3ada8b4f2222d3b41a",
+    "related-products"
+  ]
+}

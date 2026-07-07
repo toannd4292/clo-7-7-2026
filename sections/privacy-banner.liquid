@@ -24,46 +24,6 @@
   </div>
 </privacy-banner>
 
-<script>
-  (function() {
-    var banner = document.querySelector('privacy-banner');
-    if (!banner) return;
-
-    function hideBanner() {
-      banner.closest('.shopify-section--privacy-banner') 
-        ? banner.closest('.shopify-section--privacy-banner').style.display = 'none'
-        : banner.style.display = 'none';
-    }
-
-    banner.querySelector('[data-action="accept"]').addEventListener('click', function() {
-      if (window.Shopify && window.Shopify.customerPrivacy) {
-        window.Shopify.customerPrivacy.setTrackingConsent(true, hideBanner);
-      } else {
-        hideBanner();
-      }
-      localStorage.setItem('clo_la_cookie_consent', 'accept');
-      window.__cookieConsentHandled = true;
-      document.dispatchEvent(new Event('clo:consentHandled'));
-    });
-
-    banner.querySelector('[data-action="decline"]').addEventListener('click', function() {
-      if (window.Shopify && window.Shopify.customerPrivacy) {
-        window.Shopify.customerPrivacy.setTrackingConsent(false, hideBanner);
-      } else {
-        hideBanner();
-      }
-      localStorage.setItem('clo_la_cookie_consent', 'decline');
-      window.__cookieConsentHandled = true;
-      document.dispatchEvent(new Event('clo:consentHandled'));
-    });
-
-    // Dölj bannern om samtycke redan getts
-    if (localStorage.getItem('clo_la_cookie_consent')) {
-      hideBanner();
-    }
-  })();
-</script>
-
 {% schema %}
 {
   "name": "t:sections.privacy_banner.name",

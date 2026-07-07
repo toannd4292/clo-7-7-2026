@@ -9,7 +9,18 @@
       {%- endform -%}
     {%- endcapture -%}
 
-    <newsletter-popup class="pop-in newsletter-popup color-scheme color-scheme--{{ section.settings.color_scheme.id }}" title="Newsletter popup" {% if section.settings.show_only_once %}only-once{% endif %} apparition-delay="{{ section.settings.apparition_delay }}" {% if posted_successfully %}open{% endif %} handle-editor-events>
+    <newsletter-popup
+      class="pop-in newsletter-popup color-scheme color-scheme--{{ section.settings.color_scheme.id }}"
+      title="Newsletter popup"
+      {% if section.settings.show_only_once %}
+        only-once
+      {% endif %}
+      apparition-delay="{{ section.settings.apparition_delay }}"
+      {% if posted_successfully %}
+        open
+      {% endif %}
+      handle-editor-events
+    >
       <dialog-close-button class="contents">
         <button class="pop-in__close-button tap-area">
           <span class="sr-only">{{ 'general.accessibility.close' | t }}</span>
@@ -52,9 +63,6 @@
 
                 {%- assign label = 'blog.comments.email' | t -%}
                 {%- render 'input', type: 'email', name: 'contact[email]', label: label, value: customer.email, required: true, autocomplete: 'email' -%}
-              {%- assign phone_label = 'Phone number' -%}
-                          <input id="phone3" type="tel" name="contact[note]" class="input" />
-
               </div>
 
               {%- render 'button', content: section.settings.button_text, type: 'submit' -%}

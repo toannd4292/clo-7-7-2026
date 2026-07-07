@@ -1,1 +1,238 @@
-{"sections":{"main":{"type":"main-product","blocks":{"product_variations_4KWxpH":{"type":"product_variations","settings":{"option_name":"","option_value_metafield":"","products":[],"selector_style":"swatch"}},"separator":{"type":"separator","disabled":true,"settings":{}},"okendo_star_rating_m7wGHF":{"type":"shopify:\/\/apps\/okendo\/blocks\/star-rating\/bb689e69-ea70-4661-8fb7-ad24a2e23c29","settings":{"product":"{{product}}"}},"vendor":{"type":"vendor","disabled":true,"settings":{}},"title":{"type":"title","settings":{"heading_tag":"h3"}},"price":{"type":"price","settings":{"show_taxes_notice":false}},"payment_terms":{"type":"payment_terms","disabled":true,"settings":{}},"elitebundles_mix_match_elite_bundles_YYxTG4":{"type":"shopify:\/\/apps\/elitebundles-mix-match\/blocks\/EliteBundles\/3d7488f3-52f6-4ab7-900d-0a38170bb9e0","settings":{}},"accordion_9xyNNn":{"type":"accordion","disabled":true,"settings":{"show_below_gallery":false,"icon":"none","title":"Size Guide","content":"<p><\/p><p><\/p>","liquid":"","page":"size-guide"}},"more_information_Bw7aBx":{"type":"more_information","disabled":true,"settings":{"text":"More information"}},"variant_picker":{"type":"variant_picker","settings":{"hide_sold_out_variants":false,"selector_style":"block","swatch_selector_style":"block_swatch","variant_image_options":"","size_chart_page":"size-guide-cara-sequin"}},"complementary_products":{"type":"complementary_products","settings":{"title":"You will also love","products_count":3,"show_below_gallery":true,"stack_products":true,"show_quick_buy":true}},"weon_clola_weon_button_3zkEtb":{"type":"shopify:\/\/apps\/weon-clola\/blocks\/weon_button\/019c93fe-4e50-7ff5-87c5-7ec004523c67","settings":{"button_style":"link","custom_class":""}},"buy_buttons":{"type":"buy_buttons","settings":{"show_payment_button":false,"show_gift_card_recipient":false,"atc_button_background":"","atc_button_text_color":"","payment_button_background":"","payment_button_text_color":""}},"inventory_f46Yz4":{"type":"inventory","settings":{"show_in_stock_quantity":false,"low_inventory_threshold":4,"show_progress_bar":false,"progress_bar_max_value":50}},"quantity_selector":{"type":"quantity_selector","settings":{}},"description":{"type":"description","settings":{"collapse_content":true,"show_below_gallery":false}},"accordion_agnkqr":{"type":"accordion","settings":{"show_below_gallery":false,"icon":"none","title":"Shipping","content":"","liquid":"","page":"shipping-image"}},"klarna_on_site_messaging_app_block_gGMbke":{"type":"shopify:\/\/apps\/klarna-on-site-messaging\/blocks\/app-block\/b95936a9-74b6-4a95-8103-6a1b6459c25e","disabled":true,"settings":{"data_key":"credit-promotion-badge","theme":"default","topPadding":"0","bottomPadding":"0","messagePrefix":""}}},"block_order":["product_variations_4KWxpH","separator","okendo_star_rating_m7wGHF","vendor","title","price","payment_terms","elitebundles_mix_match_elite_bundles_YYxTG4","accordion_9xyNNn","more_information_Bw7aBx","variant_picker","complementary_products","weon_clola_weon_button_3zkEtb","buy_buttons","inventory_f46Yz4","quantity_selector","description","accordion_agnkqr","klarna_on_site_messaging_app_block_gGMbke"],"settings":{"color_scheme":"scheme-1","container_size":"xl","product_info_size":35,"show_sticky_add_to_cart":true,"center_basic_info":true,"desktop_media_layout":"carousel_thumbnails_bottom","desktop_media_grid_gap":30,"mobile_controls":"dots","enable_media_autoplay":true,"enable_video_looping":true,"enable_image_zoom":true,"max_image_zoom_level":3}},"related-products":{"type":"related-products","name":"You will also love","settings":{"color_scheme":"","separate_section_with_border":true,"hide_product_information":false,"stack_products":false,"recommendations_count":10,"products_per_row_mobile":"2","products_per_row_desktop":4,"horizontal_spacing_factor":1,"vertical_spacing_factor":1,"subheading":"","title":"You will also love","content":""}},"17721297692e288e9e":{"type":"apps","settings":{"color_scheme":"","separate_section_with_border":true,"remove_vertical_spacing":false,"remove_horizontal_spacing":false}}},"order":["main","related-products","17721297692e288e9e"]}
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "product_variations_4KWxpH": {
+          "type": "product_variations",
+          "settings": {
+            "option_name": "",
+            "option_value_metafield": "",
+            "products": [],
+            "selector_style": "swatch"
+          }
+        },
+        "separator": {
+          "type": "separator",
+          "disabled": true,
+          "settings": {}
+        },
+        "okendo_star_rating_m7wGHF": {
+          "type": "shopify://apps/okendo/blocks/star-rating/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}"
+          }
+        },
+        "vendor": {
+          "type": "vendor",
+          "disabled": true,
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_tag": "h3"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_taxes_notice": false
+          }
+        },
+        "payment_terms": {
+          "type": "payment_terms",
+          "disabled": true,
+          "settings": {}
+        },
+        "accordion_9xyNNn": {
+          "type": "accordion",
+          "disabled": true,
+          "settings": {
+            "show_below_gallery": false,
+            "icon": "none",
+            "title": "Size Guide",
+            "content": "<p></p><p></p>",
+            "liquid": "",
+            "page": "size-guide"
+          }
+        },
+        "more_information_Bw7aBx": {
+          "type": "more_information",
+          "disabled": true,
+          "settings": {
+            "text": "More information"
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "hide_sold_out_variants": false,
+            "selector_style": "block",
+            "swatch_selector_style": "block_swatch",
+            "variant_image_options": "",
+            "size_chart_page": "size-guide-cara-sequin"
+          }
+        },
+        "complementary_products": {
+          "type": "complementary_products",
+          "settings": {
+            "title": "You will also love",
+            "products_count": 3,
+            "show_below_gallery": true,
+            "stack_products": true,
+            "show_quick_buy": true
+          }
+        },
+        "weon_clola_weon_button_3zkEtb": {
+          "type": "shopify://apps/weon-clola/blocks/weon_button/019c93fe-4e50-7ff5-87c5-7ec004523c67",
+          "settings": {
+            "button_style": "link",
+            "custom_class": ""
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_payment_button": false,
+            "show_gift_card_recipient": false,
+            "atc_button_background": "",
+            "atc_button_text_color": "",
+            "payment_button_background": "",
+            "payment_button_text_color": ""
+          }
+        },
+        "inventory_f46Yz4": {
+          "type": "inventory",
+          "settings": {
+            "show_in_stock_quantity": false,
+            "low_inventory_threshold": 4,
+            "show_progress_bar": false,
+            "progress_bar_max_value": 50
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "collapse_content": true,
+            "show_below_gallery": false
+          }
+        },
+        "accordion_agnkqr": {
+          "type": "accordion",
+          "settings": {
+            "show_below_gallery": false,
+            "icon": "none",
+            "title": "Shipping",
+            "content": "",
+            "liquid": "",
+            "page": "shipping-image"
+          }
+        },
+        "klarna_on_site_messaging_app_block_gGMbke": {
+          "type": "shopify://apps/klarna-on-site-messaging/blocks/app-block/b95936a9-74b6-4a95-8103-6a1b6459c25e",
+          "disabled": true,
+          "settings": {
+            "data_key": "credit-promotion-badge",
+            "theme": "default",
+            "topPadding": "0",
+            "bottomPadding": "0",
+            "messagePrefix": ""
+          }
+        }
+      },
+      "block_order": [
+        "product_variations_4KWxpH",
+        "separator",
+        "okendo_star_rating_m7wGHF",
+        "vendor",
+        "title",
+        "price",
+        "payment_terms",
+        "accordion_9xyNNn",
+        "more_information_Bw7aBx",
+        "variant_picker",
+        "complementary_products",
+        "weon_clola_weon_button_3zkEtb",
+        "buy_buttons",
+        "inventory_f46Yz4",
+        "quantity_selector",
+        "description",
+        "accordion_agnkqr",
+        "klarna_on_site_messaging_app_block_gGMbke"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "container_size": "xl",
+        "product_info_size": 35,
+        "show_sticky_add_to_cart": true,
+        "center_basic_info": true,
+        "desktop_media_layout": "carousel_thumbnails_bottom",
+        "desktop_media_grid_gap": 30,
+        "mobile_controls": "dots",
+        "enable_media_autoplay": true,
+        "enable_video_looping": true,
+        "enable_image_zoom": true,
+        "max_image_zoom_level": 3
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "name": "You will also love",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "hide_product_information": false,
+        "stack_products": false,
+        "recommendations_count": 10,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1,
+        "vertical_spacing_factor": 1,
+        "subheading": "",
+        "title": "You will also love",
+        "content": ""
+      }
+    },
+    "17721297692e288e9e": {
+      "type": "apps",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    },
+    "06ca828bca0385813db": {
+      "type": "apps",
+      "blocks": {
+        "okendo_reviews_widget_UYuBMG": {
+          "type": "shopify://apps/okendo/blocks/reviews-widget/bb689e69-ea70-4661-8fb7-ad24a2e23c29",
+          "settings": {
+            "product": "{{product}}",
+            "widget_type": "reviews_widget"
+          }
+        }
+      },
+      "block_order": [
+        "okendo_reviews_widget_UYuBMG"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "remove_vertical_spacing": false,
+        "remove_horizontal_spacing": false
+      }
+    }
+  },
+  "order": [
+    "main",
+    "06ca828bca0385813db",
+    "related-products",
+    "17721297692e288e9e"
+  ]
+}
